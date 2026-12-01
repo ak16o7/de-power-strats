@@ -17,16 +17,16 @@ Der Spread ID-AEP − DA ist in der typischen Viertelstunde leicht negativ und i
 positiv. Der Mittelwert stammt aus einem sehr kleinen Teil der Viertelstunden:
 
 <!-- ANATOMY:START -->
-Alle 40 612 Viertelstunden von 2025-10-01 bis 2026-11-28:
+Alle 40 804 Viertelstunden von 2025-10-01 bis 2026-11-30:
 
 | ID-AEP − DA | €/MWh |
 |---|---:|
-| Mittelwert | +3,33 |
-| **Median** | **-1,25** |
-| Mittelwert ohne die äußersten 5 % je Seite | -0,33 |
-| Mittelwert der Viertelstunden mit \|Spread\| ≤ 100 €/MWh | -1,26 |
+| Mittelwert | +3,42 |
+| **Median** | **-1,20** |
+| Mittelwert ohne die äußersten 5 % je Seite | -0,24 |
+| Mittelwert der Viertelstunden mit \|Spread\| ≤ 100 €/MWh | -1,18 |
 | Anteil Viertelstunden mit ID-AEP > DA | 48 % |
-| Anteil des obersten 1 % an der Summe aller Spreads | **136 %** |
+| Anteil des obersten 1 % an der Summe aller Spreads | **132 %** |
 
 Spikes über +200 €/MWh: 322 Viertelstunden an 104 Tagen; unter −200 €/MWh: 69. Sie häufen sich in den Rampenstunden (Grafik unten).
 
@@ -61,35 +61,35 @@ und der Data Guard sind die des Engines.
 ## Ergebnis
 
 <!-- RESULTS:START -->
-Testzeitraum 2026-01-01 bis 2026-11-27 (331 Tage), Walk-Forward des Engines, 10 MW je Viertelstunde, Kosten 1,5 €/MWh Round Trip, Exit ID-AEP. Stand 2026-11-29.
+Testzeitraum 2026-01-01 bis 2026-11-29 (333 Tage), Walk-Forward des Engines, 10 MW je Viertelstunde, Kosten 1,5 €/MWh Round Trip, Exit ID-AEP. Stand 2026-12-01.
 
 | | **B: Long-only** | A: Engine | immer long |
 |---|---:|---:|---:|
-| Netto-PnL € | +175 531 | +152 813 | +209 615 |
-| Volumen MWh | 25 658 | 39 335 | 79 440 |
-| €/MWh | +6,84 | +3,88 | +2,64 |
-| Sharpe p. a. (täglich) | 2,81 | 1,99 | 1,80 |
-| t (HAC, täglich) | 2,59 | 1,91 | 1,43 |
-| Max. Drawdown € | -30 811 | -64 250 | -129 624 |
-| Schlechtester Tag € | -26 885 | -30 705 | -48 138 |
-| Break-even-Slippage €/MWh | 7,8 | 4,9 | 3,6 |
-| Spread gekappt ±200 €/MWh: PnL € (t) | +102 941 (2,72) | +152 364 (3,28) | +15 249 (0,15) |
-| Spread gekappt ±100 €/MWh: PnL € (t) | +57 469 (1,74) | +118 995 (3,04) | -82 341 (-0,94) |
-| ohne die 10 besten Tage € | +27 304 | -2 430 | -13 456 |
+| Netto-PnL € | +168 189 | +144 647 | +219 843 |
+| Volumen MWh | 26 128 | 39 812 | 79 920 |
+| €/MWh | +6,44 | +3,63 | +2,75 |
+| Sharpe p. a. (täglich) | 2,68 | 1,88 | 1,88 |
+| t (HAC, täglich) | 2,49 | 1,79 | 1,50 |
+| Max. Drawdown € | -32 109 | -70 120 | -129 624 |
+| Schlechtester Tag € | -26 885 | -31 002 | -48 138 |
+| Break-even-Slippage €/MWh | 7,4 | 4,6 | 3,8 |
+| Spread gekappt ±200 €/MWh: PnL € (t) | +94 252 (2,54) | +135 618 (2,91) | +25 476 (0,25) |
+| Spread gekappt ±100 €/MWh: PnL € (t) | +49 086 (1,51) | +102 468 (2,62) | -73 228 (-0,84) |
+| ohne die 10 besten Tage € | +20 460 | -11 000 | -3 229 |
 | die 10 besten Viertelstunden € | +60 844 | +60 844 | +77 833 |
-| Sharpe 1. / 2. Hälfte | 0,49 / 4,37 | 1,38 / 2,45 | 0,25 / 3,24 |
+| Sharpe 1. / 2. Hälfte | 0,67 / 4,05 | 1,40 / 2,27 | 0,39 / 3,27 |
 | Monate im Plus | 7 von 11 | 6 von 11 | 7 von 11 |
 
-- **Zerlegung:** A = B + A's Shorts. Die Shorts allein: -22 718 € auf 13 678 MWh (t -0,42).
-- **B gegen A:** +69 €/Tag; bei gleichem Risiko t = 1,09; Sharpe-Differenz +0,82, Block-Bootstrap P(Sharpe B > A) = 0,82, 90-%-Intervall [-0,61; 2,29].
-- **B gegen A, Spread gekappt ±200 €/MWh:** bei gleichem Risiko t = -1,07, P(Sharpe B > A) = 0,13.
-- **B gegen immer long:** bei gleichem Risiko t = 1,00; P(Sharpe B > immer long) = 0,89, 90-%-Intervall [-0,39; 2,42].
+- **Zerlegung:** A = B + A's Shorts. Die Shorts allein: -23 542 € auf 13 685 MWh (t -0,44).
+- **B gegen A:** +71 €/Tag; bei gleichem Risiko t = 1,07; Sharpe-Differenz +0,80, Block-Bootstrap P(Sharpe B > A) = 0,80, 90-%-Intervall [-0,62; 2,21].
+- **B gegen A, Spread gekappt ±200 €/MWh:** bei gleichem Risiko t = -0,88, P(Sharpe B > A) = 0,17.
+- **B gegen immer long:** bei gleichem Risiko t = 0,79; P(Sharpe B > immer long) = 0,82, 90-%-Intervall [-0,61; 2,24].
 
 **Lesart**
 
-- Ungekappt hat B die höhere Sharpe (2,81 gegen 1,99), mit gekapptem Spread A (3,48 gegen 2,59). B gewinnt also über die Spike-Flanke, A über die normalen Viertelstunden. Welche Sicht gilt, hängt davon ab, ob die Spike-Preise des ID-AEP tatsächlich erzielbar sind.
-- Konzentration: Ohne seine 10 besten Tage bleiben von B +27 304 € (16 % des Gewinns). Das Profil ist rechtsschief: viele kleine Verlusttage, wenige große Gewinntage.
-- Die unbedingte Long-Prämie (immer long: Sharpe 1,80, gekappt ±200: +15 249 €) ist fast vollständig Spike-Prämie. B filtert sie mit den Prognosen des Engines: gekappt ±200 bleibt B bei +102 941 €.
+- Ungekappt hat B die höhere Sharpe (2,68 gegen 1,88), mit gekapptem Spread A (3,09 gegen 2,37). B gewinnt also über die Spike-Flanke, A über die normalen Viertelstunden. Welche Sicht gilt, hängt davon ab, ob die Spike-Preise des ID-AEP tatsächlich erzielbar sind.
+- Konzentration: Ohne seine 10 besten Tage bleiben von B +20 460 € (12 % des Gewinns). Das Profil ist rechtsschief: viele kleine Verlusttage, wenige große Gewinntage.
+- Die unbedingte Long-Prämie (immer long: Sharpe 1,88, gekappt ±200: +25 476 €) ist fast vollständig Spike-Prämie. B filtert sie mit den Prognosen des Engines: gekappt ±200 bleibt B bei +94 252 €.
 
 ![PnL](reports/pnl.png)
 
@@ -97,13 +97,13 @@ Testzeitraum 2026-01-01 bis 2026-11-27 (331 Tage), Walk-Forward des Engines, 10 
 
 | Variante | PnL € | Sharpe | t | t gekappt ±200 |
 |---|---:|---:|---:|---:|
-| feste Schwelle 2 €/MWh | +144 235 | 1,89 | 1,67 | 1,77 |
-| feste Schwelle 5 €/MWh | +114 028 | 1,67 | 1,52 | 1,68 |
-| feste Schwelle 10 €/MWh | +113 165 | 2,18 | 2,00 | 2,27 |
-| B, Seeds 5–9 | +144 841 | 2,03 | 1,82 | 2,17 |
-| A, Seeds 5–9 | +129 044 | 1,54 | 1,47 | 3,10 |
+| feste Schwelle 2 €/MWh | +135 781 | 1,77 | 1,57 | 1,61 |
+| feste Schwelle 5 €/MWh | +113 630 | 1,66 | 1,51 | 1,65 |
+| feste Schwelle 10 €/MWh | +115 480 | 2,23 | 2,05 | 2,38 |
+| B, Seeds 5–9 | +146 619 | 2,06 | 1,88 | 2,30 |
+| A, Seeds 5–9 | +125 586 | 1,49 | 1,44 | 3,22 |
 
-<sub>Engine 1c5cfaf, Dataset-Revision 53b1edb, Code 3287740. Alle Zahlen in [reports/REPORT.md](reports/REPORT.md) und `reports/backtest.json`.</sub>
+<sub>Engine 1c5cfaf, Dataset-Revision 8bdf072, Code d3aa9e2. Alle Zahlen in [reports/REPORT.md](reports/REPORT.md) und `reports/backtest.json`.</sub>
 
 <!-- RESULTS:END -->
 
