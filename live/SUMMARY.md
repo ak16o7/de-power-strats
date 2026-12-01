@@ -28,4 +28,4 @@ Vorab festgelegte Auswertung nach 120 gezählten Tagen: 43 von 120.
 | 2026-11-29 | 2026-11-28 09:54 | 0 | +0 | +0 | +2 305 | +12 441 |
 | 2026-11-30 | 2026-11-29 09:54 | 0 | +0 | +0 | +4 993 | +12 441 |
 
-Warten auf ID-AEP: 2026-12-01
+Warten auf ID-AEP: 2026-12-01, 2026-12-02
