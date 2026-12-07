@@ -139,10 +139,10 @@ def test_waits_for_the_engine_then_runs_it_with_its_month_model(planted, monkeyp
     serve(monkeypatch, signals=tmp_path / "spread_signals", models=tmp_path / "spread_live" / "models")
     monkeypatch.setattr(dconf, "SIGNALS_DIR", str(tmp_path / "scratch_signals"))  # this repo's scratch folder
     monkeypatch.setattr(dconf, "LIVE_DIR", str(tmp_path / "scratch_live"))
-    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=5)).isoformat())
+    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=22)).isoformat())
     out = live.signal(day)
     assert out["status"].startswith("waiting") and not (root / "signals" / f"{day}.csv").exists()
-    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=20)).isoformat())
+    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=40)).isoformat())
     out = live.signal(day)
     assert out["status"] == "written" and out["engine_source"] == "own_run" and out["engine_commit"]
     assert out["engine"]["model"]["loaded"] is True                        # the engine's frozen model

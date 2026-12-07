@@ -4,7 +4,7 @@
   backtest   engine walk-forward, strategy B and its legs -> reports/, README (--robustness: more checks)
   report     re-render reports/REPORT.md, the chart and the README from reports/backtest.json
   status     live: is a signal due now? (exists / too early / too late / due)
-  signal     live: tomorrow's positions of B -> signals/YYYY-MM-DD.csv (10:45-11:50 local)
+  signal     live: tomorrow's positions of B -> signals/YYYY-MM-DD.csv (engine window, until 11:50 local)
   settle     live: book signals whose ID-AEP is out -> live/ledger.csv, README
 """
 from __future__ import annotations
