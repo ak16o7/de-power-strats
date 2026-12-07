@@ -145,13 +145,15 @@ nicht geändert; die Werte stehen in [`strats/config.py`](strats/config.py).
 
 ## Live-Track-Record
 
-- **Ablauf:** Täglich um 10:52 startet ein externer Scheduler die GitHub Action über die API
-  (11:20 als Reserve, 18:35 für die Abrechnung). Sie übernimmt das Signal, das das Engine
+- **Ablauf:** Täglich um 11:22 startet ein externer Scheduler die GitHub Action über die API
+  (11:37 als Reserve, 18:35 für die Abrechnung). Das Engine veröffentlicht sein Signal seit dem
+  08.12.2026 erst gegen 11:17 (Lauf um 11:15, Reserve 11:30), damit es dieselben Daten wie
+  sein Backtest sieht. Sie übernimmt das Signal, das das Engine
   selbst veröffentlicht hat (`signals/` in de-power-spread), setzt die Shorts auf null und
   committet nach `signals/` (`side` = B, `side_engine` = A). A ist damit Viertelstunde für
   Viertelstunde der Live-Record des Engines. Push-Zeitpunkt und Lauf-Protokoll belegen, dass
   das Signal vor Gate Closure existierte.
-- **Ersatz:** Fehlt das Signal des Engines um 11:15 noch, rechnet die Action das Engine selbst,
+- **Ersatz:** Fehlt das Signal des Engines um 11:35 noch, rechnet die Action das Engine selbst,
   mit dessen abgelegtem Monatsmodell, falls vorhanden. Solche Tage stehen im Ledger
   (`engine_source = own_run`) und unten im Live-Block. Bis 30.11.2026 wurde A hier immer selbst
   gerechnet, einige Minuten nach dem Engine und damit teils auf neueren Daten; am 17.11.2026
@@ -210,6 +212,6 @@ python -m strats backtest --robustness # Engine-Walk-Forward, B und Zerlegung ->
 - **Engine:** Submodul `engine` auf festem Commit. Ein Update des Engines ändert die
   Prognosen und wird als eigener Commit mit neuem Backtest dokumentiert.
 - **Betrieb:** Workflows in `.github/workflows`, von außen per `workflow_dispatch`-API
-  gestartet: `Live` (Signal 10:52, Reserve 11:20, Abrechnung 18:35), `Backtest` (sonntags 08:00,
+  gestartet: `Live` (Signal 11:22, Reserve 11:37, Abrechnung 18:35), `Backtest` (sonntags 08:00,
   Ergebnisblock im README), `CI`. Optionale Secrets wie beim Engine (`ENTSOE_API_KEY`,
   `NTP_CLIENT_ID`, `NTP_CLIENT_SECRET`).

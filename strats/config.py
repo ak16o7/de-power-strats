@@ -17,11 +17,12 @@ LABEL = "Long-only"
 
 # --------------------------------------------------------------------------- engine signal
 # Since December 2026 B is built from the signal the engine itself published (one source for
-# A, identical to de-power-spread's record). Only if it is still missing at 11:15 local does
+# A, identical to de-power-spread's record). The engine publishes at about 11:17 (its run starts
+# at 11:15, reserve 11:30, since 8 Dec 2026). Only if it is still missing at 11:35 local does
 # this repo run the engine itself, with the engine's frozen month model if one is published;
 # such days are marked (engine_source = own_run). Until 30 Nov 2026 every signal was an own run.
 ENGINE_REPO = os.environ.get("STRATS_ENGINE_REPO", "ak16o7/de-power-spread")
-ENGINE_FALLBACK_MIN_AFTER_ISSUE = 15
+ENGINE_FALLBACK_MIN_AFTER_ISSUE = 35
 
 # --------------------------------------------------------------------------- analysis
 CAPS = (200.0, 100.0)          # spread capped at +-cap EUR/MWh: PnL without the spike tail

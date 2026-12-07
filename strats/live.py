@@ -2,9 +2,9 @@
 ID-AEP is out.
 
 signal: takes the engine's signal as de-power-spread published it and sets its shorts to zero.
-        If it is not published yet, waits for a later slot; only from 11:15 local runs the
+        If it is not published yet, waits for a later slot; only from 11:35 local runs the
         engine itself (with the engine's published month model, if any) and marks the day as
-        an own run. Same window as the engine, 10:45-11:50 local; a file finished after 11:50
+        an own run. Same window as the engine (engine_live.window); a file finished after 11:50
         is marked late and never counted. The push of signals/YYYY-MM-DD.* and the
         Actions run log are the timestamped public record.
 settle: books every counted signal whose ID-AEP is known, with the engine's PnL function,
@@ -154,7 +154,8 @@ def signal(day: date | None = None, force: bool = False) -> dict:
         "engine_source": source,
         "engine_commit": analysis._git(ENGINE) if source == "own_run" else None,
         "engine": {k: ameta.get(k) for k in ("generated_at", "as_of", "threshold_eur_mwh", "train_days", "features",
-                                             "weather_age_h", "spread_last_known_day", "hf_revisions", "model")},
+                                             "weather_age_h", "weather_gaps", "spread_last_known_day", "hf_revisions",
+                                             "model")},
     }
     meta_path.write_text(json.dumps(meta, indent=1))
     LOG.info("signal %s: %d long (engine %d long, %d short)%s", day, meta["long"], meta["engine_long"],
@@ -253,7 +254,7 @@ def live_markdown(ledger: pd.DataFrame, pending: list[str], missing: list[str] =
         notes.append(f"Nach 11:50 fertig und deshalb nicht gezählt: {', '.join(late['day'])}")
     own = ledger[ledger["engine_source"] == "own_run"] if "engine_source" in ledger and not ledger.empty else ledger.iloc[0:0]
     if len(own):
-        notes.append("Engine-Signal selbst gerechnet, weil de-power-spread bis 11:15 keins veröffentlicht hatte "
+        notes.append("Engine-Signal selbst gerechnet, weil de-power-spread bis 11:35 keins veröffentlicht hatte "
                      f"(A kann vom Engine-Record abweichen): {', '.join(own['day'])}")
     if missing:
         notes.append(f"Kein Signal (kein Lauf rechtzeitig gestartet oder Data Guard, Grund im Actions-Log): {', '.join(missing)}")

@@ -2,16 +2,16 @@ name: Live
 
 # Signal of B for tomorrow before the 12:00 day-ahead auction, and settlement of earlier days.
 # Primary trigger: an external scheduler (cron-job.org) calls the workflow_dispatch API at
-# 10:52 and 11:20 local, and at 18:35 for settlement. GitHub's own cron is best effort; the
-# slots below are only a fallback. `strats status` decides cheaply whether a signal is due,
-# so duplicate runs do nothing. A signal finished after 11:50 is marked late, never counted.
+# 11:22 and 11:37 local, and at 18:35 for settlement. The engine publishes its signal at about
+# 11:17 (run at 11:15, reserve 11:30); only from 11:35 does this repo run the engine itself.
+# GitHub's own cron is best effort; the slots below are only a fallback. `strats status`
+# decides cheaply whether a signal is due, so duplicate runs do nothing. A signal finished
+# after 11:50 is marked late, never counted.
 # The push of signals/YYYY-MM-DD.* and this run's log are the timestamped public record.
 on:
   schedule:
-    - cron: "50 8 * * *"              # 10:50 CEST
-    - cron: "15,35 9 * * *"           # 11:15-11:35 CEST | 10:15-10:35 CET (too early, no-op)
-    - cron: "50 9 * * *"              # 10:50 CET
-    - cron: "15,35 10 * * *"          # 11:15-11:35 CET
+    - cron: "25,40 9 * * *"           # 11:25, 11:40 CEST | 10:25, 10:40 CET (too early, no-op)
+    - cron: "25,40 10 * * *"          # 11:25, 11:40 CET
     - cron: "35 16 * * *"             # settlement only
   workflow_dispatch:
 
