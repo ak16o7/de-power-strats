@@ -1,19 +1,18 @@
 # Live-Track-Record: B (Long-only)
 
-50 Tage abgerechnet (2026-10-19 bis 2026-12-07).
+51 Tage abgerechnet (2026-10-19 bis 2026-12-08).
 
 | | B: Long-only | A: Engine (Referenz) | A's Shorts | immer long |
 |---|---:|---:|---:|---:|
-| Netto € | **+221 867** (+75,46 €/MWh) | +221 160 | -707 | +221 392 |
-| Spread gekappt ±200 €/MWh | +31 769 | +23 876 | | |
-| Tage im Plus | 12 von 50 | 16 von 50 | | |
+| Netto € | **+221 869** (+75,40 €/MWh) | +213 643 | -8 226 | +229 315 |
+| Spread gekappt ±200 €/MWh | +31 771 | +17 592 | | |
+| Tage im Plus | 13 von 51 | 16 von 51 | | |
 
-Abbruchgrenze nach 50 Tage (5-%-Quantil des Backtests über gleich lange Zeiträume): -16 680 €, nicht erreicht.
-Vorab festgelegte Auswertung nach 120 gezählten Tagen: 50 von 120.
+Abbruchgrenze nach 51 Tage (5-%-Quantil des Backtests über gleich lange Zeiträume): -16 680 €, nicht erreicht.
+Vorab festgelegte Auswertung nach 120 gezählten Tagen: 51 von 120.
 
 | Liefertag | Signal fertig (UTC) | Long-Viertelstunden | B € | A € | immer long € | B kumuliert € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-11-24 | 2026-11-23 09:55 | 0 | +0 | +0 | +3 835 | +12 441 |
 | 2026-11-25 | 2026-11-24 09:55 | 0 | +0 | +0 | -4 065 | +12 441 |
 | 2026-11-26 | 2026-11-25 09:54 | 0 | +0 | +0 | -1 282 | +12 441 |
 | 2026-11-27 | 2026-11-26 09:54 | 0 | +0 | +0 | -3 089 | +12 441 |
@@ -27,5 +26,6 @@ Vorab festgelegte Auswertung nach 120 gezählten Tagen: 50 von 120.
 | 2026-12-05 | 2026-12-04 09:54 | 31 | +850 | -11 859 | +16 306 | +12 152 |
 | 2026-12-06 | 2026-12-05 09:54 | 35 | +2 564 | +225 | +7 976 | +14 715 |
 | 2026-12-07 | 2026-12-06 09:55 | 95 | +207 152 | +207 152 | +207 770 | +221 867 |
+| 2026-12-08 | 2026-12-07 09:54 | 1 | +2 | -7 517 | +7 922 | +221 869 |
 
-Warten auf ID-AEP: 2026-12-08, 2026-12-09
+Warten auf ID-AEP: 2026-12-09
