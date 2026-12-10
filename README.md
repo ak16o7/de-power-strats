@@ -162,20 +162,19 @@ nicht geändert; die Werte stehen in [`strats/config.py`](strats/config.py).
   mit A, A's Shorts, immer long und den gekappten Werten (`live/ledger.csv`).
 
 <!-- LIVE:START -->
-51 Tage abgerechnet (2026-10-19 bis 2026-12-08).
+52 Tage abgerechnet (2026-10-19 bis 2026-12-09).
 
 | | B: Long-only | A: Engine (Referenz) | A's Shorts | immer long |
 |---|---:|---:|---:|---:|
-| Netto € | **+221 869** (+75,40 €/MWh) | +213 643 | -8 226 | +229 315 |
-| Spread gekappt ±200 €/MWh | +31 771 | +17 592 | | |
-| Tage im Plus | 13 von 51 | 16 von 51 | | |
+| Netto € | **+221 927** (+75,29 €/MWh) | +205 383 | -16 544 | +241 542 |
+| Spread gekappt ±200 €/MWh | +31 828 | +9 989 | | |
+| Tage im Plus | 14 von 52 | 16 von 52 | | |
 
-Abbruchgrenze nach 51 Tage (5-%-Quantil des Backtests über gleich lange Zeiträume): -16 680 €, nicht erreicht.
-Vorab festgelegte Auswertung nach 120 gezählten Tagen: 51 von 120.
+Abbruchgrenze nach 52 Tage (5-%-Quantil des Backtests über gleich lange Zeiträume): -16 680 €, nicht erreicht.
+Vorab festgelegte Auswertung nach 120 gezählten Tagen: 52 von 120.
 
 | Liefertag | Signal fertig (UTC) | Long-Viertelstunden | B € | A € | immer long € | B kumuliert € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-11-25 | 2026-11-24 09:55 | 0 | +0 | +0 | -4 065 | +12 441 |
 | 2026-11-26 | 2026-11-25 09:54 | 0 | +0 | +0 | -1 282 | +12 441 |
 | 2026-11-27 | 2026-11-26 09:54 | 0 | +0 | +0 | -3 089 | +12 441 |
 | 2026-11-28 | 2026-11-27 09:54 | 0 | +0 | -1 004 | +7 922 | +12 441 |
@@ -189,8 +188,9 @@ Vorab festgelegte Auswertung nach 120 gezählten Tagen: 51 von 120.
 | 2026-12-06 | 2026-12-05 09:54 | 35 | +2 564 | +225 | +7 976 | +14 715 |
 | 2026-12-07 | 2026-12-06 09:55 | 95 | +207 152 | +207 152 | +207 770 | +221 867 |
 | 2026-12-08 | 2026-12-07 09:54 | 1 | +2 | -7 517 | +7 922 | +221 869 |
+| 2026-12-09 | 2026-12-08 10:24 | 2 | +58 | -8 261 | +12 228 | +221 927 |
 
-Warten auf ID-AEP: 2026-12-09, 2026-12-10
+Warten auf ID-AEP: 2026-12-10
 
 <!-- LIVE:END -->
 
