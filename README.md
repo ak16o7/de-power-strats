@@ -1,20 +1,20 @@
 # de-power-strats
 
-Handelsstrategien auf dem Spread-Modell von
-[de-power-spread](https://github.com/ak16o7/de-power-spread) (im Folgenden: Engine).
-Dieses Repo enthält **Strategie B, Long-only**: die Positionen des Engines unverändert,
-jede Short-Position auf null. Backtest über den Walk-Forward des Engines, seit Oktober 2026
-live mit öffentlichem, zeitgestempeltem Signal vor jeder Auktion.
+Trading strategies on top of the spread model from
+[de-power-spread](https://github.com/ak16o7/de-power-spread) (the engine from here on).
+This repo holds **strategy B, long-only**: the engine's positions as they are, with every
+short set to zero. Backtested on the engine's walk-forward, live since October 2026 with a
+public, timestamped signal before each auction.
 
-Die Begründung ist eine Eigenschaft des Spreads, keine Verbesserung des Modells. Der ID-AEP
-misst die letzten 500 MW vor Handelsschluss; dort entstehen Knappheitsspitzen fast nur nach
-oben. Eine Short-Position verkauft diese Spitzen, ohne dafür eine Prämie zu bekommen, denn
-die Prognose des Engines bildet die Spike-Flanke nicht ab.
+The reasoning comes from how the spread behaves, not from a better model. ID-AEP measures the
+last 500 MW before trading closes, and that is where scarcity spikes happen, almost always
+upwards. A short sells those spikes without being paid for it, because the engine's forecast
+doesn't capture the spike tail.
 
-## Hypothese
+## Hypothesis
 
-Der Spread ID-AEP − DA ist in der typischen Viertelstunde leicht negativ und im Mittel
-positiv. Der Mittelwert stammt aus einem sehr kleinen Teil der Viertelstunden:
+The spread ID-AEP − DA is slightly negative in the typical quarter hour and positive on
+average. The average comes from a very small share of quarter hours:
 
 <!-- ANATOMY:START -->
 Alle 41 284 Viertelstunden von 2025-10-01 bis 2026-12-05:
@@ -32,33 +32,32 @@ Spikes über +200 €/MWh: 325 Viertelstunden an 106 Tagen; unter −200 €/MWh
 
 <!-- ANATOMY:END -->
 
-- **Mechanik:** In den Rampenstunden (Morgen, Abend) trifft knappe flexible Leistung auf den
-  dünnsten Teil des Intraday-Handels kurz vor Gate Closure. Der ID-AEP bildet genau diesen
-  Teil ab. Abwärtsspitzen gibt es auch (Solarüberschuss mittags), aber deutlich seltener und
-  kleiner.
-- **Was das für Shorts heißt:** Das Engine schätzt den Erwartungswert auf einem
-  winsorisierten Ziel (1 %/99 %). Eine Short-Position mit wenigen €/MWh prognostiziertem Edge
-  trägt deshalb ein Aufwärtsrisiko, das in der Prognose nicht enthalten ist und mit fester
-  Größe von 10 MW voll durchschlägt.
-- **Was B ist:** dieselbe Prognose, ein anderes Risikoprofil. Rechtsschief, viele kleine
-  Verlusttage, wenige große Gewinntage. B ist keine bessere Prognose und kein Beleg für einen
-  Edge; die Zahlen unten zeigen, wo B gewinnt und wo nicht.
+- **Mechanics:** In the ramp hours (morning, evening) scarce flexible capacity meets the
+  thinnest part of intraday trading just before gate closure. ID-AEP measures exactly that
+  part. Downward spikes exist too (solar surplus at midday), but they are much rarer and
+  smaller.
+- **What that means for shorts:** The engine estimates the expected value on a winsorized
+  target (1 %/99 %). A short with a forecast edge of a few €/MWh therefore carries upside risk
+  that isn't in the forecast, and at a fixed 10 MW it hits in full.
+- **What B is:** the same forecast with a different risk profile. Right-skewed: many small
+  losing days, a few big winning days. B is not a better forecast and not proof of an edge;
+  the numbers below show where B wins and where it doesn't.
 
 ## Definition
 
 | | |
 |---|---|
-| Entscheidung | 11:00 Uhr D-1, vor der Day-Ahead-Auktion (SDAC, Gate Closure 12:00) |
-| Position je Viertelstunde | B = max(A, 0), mit A ∈ {−1, 0, +1} × 10 MW aus dem Engine |
-| Einstieg / Ausstieg | Day-Ahead-Preis / ID-AEP (Benchmark, nicht handelbar) |
-| Kosten | 0,25 €/MWh je Leg + 1,0 €/MWh Slippage = 1,5 €/MWh Round Trip |
-| Modell, Features, Schwelle | unverändert aus dem Engine (Submodul `engine`, fester Commit): Gradient Boosting, Mittel aus 5 Fits, monatlicher Walk-Forward, Schwelle monatlich auf 28 Validierungstagen gewählt |
+| Decision | 11:00 D-1, before the day-ahead auction (SDAC, gate closure 12:00) |
+| Position per quarter hour | B = max(A, 0), with A ∈ {−1, 0, +1} × 10 MW from the engine |
+| Entry / exit | Day-ahead price / ID-AEP (benchmark, not tradable) |
+| Costs | 0.25 €/MWh per leg + 1.0 €/MWh slippage = 1.5 €/MWh round trip |
+| Model, features, threshold | unchanged from the engine (submodule `engine`, pinned commit): gradient boosting, mean of 5 fits, monthly walk-forward, threshold chosen monthly on 28 validation days |
 
-Die Schwelle wählt das Engine für A; B übernimmt sie, ohne sie für sich neu zu optimieren.
-Auf den Ergebnissen von B ist nichts gefittet. Die PnL-Funktion, der Verfügbarkeitsfilter
-und der Data Guard sind die des Engines.
+The engine picks the threshold for A; B takes it over without re-optimizing it for itself.
+Nothing is fitted on B's results. The PnL function, the availability filter and the data
+guard are the engine's.
 
-## Ergebnis
+## Results
 
 <!-- RESULTS:START -->
 Testzeitraum 2026-01-01 bis 2026-12-04 (338 Tage), Walk-Forward des Engines, 10 MW je Viertelstunde, Kosten 1,5 €/MWh Round Trip, Exit ID-AEP. Stand 2026-12-06.
@@ -107,59 +106,59 @@ Testzeitraum 2026-01-01 bis 2026-12-04 (338 Tage), Walk-Forward des Engines, 10 
 
 <!-- RESULTS:END -->
 
-Zerlegung: A = B + A's Shorts. „Immer long“ misst die unbedingte Long-Prämie des Spreads;
-die gekappten Werte zeigen das Ergebnis ohne die Spike-Flanke.
+Decomposition: A = B + A's shorts. "Always long" measures the spread's unconditional long
+premium; the capped values show the result without the spike tail.
 
-## Einordnung und Grenzen
+## Context and limitations
 
-- **Kein Out-of-sample-Beleg.** Die Regel wurde nach der Analyse des Backtests von A
-  festgelegt. Der Backtest von B zeigt, was die Regel auf diesen Daten getan hätte, beweist
-  aber nichts. Belastbar ist erst der Live-Track-Record unten.
-- **Abhängig von der Spike-Flanke.** Im Backtest bis Oktober 2026 war B ungekappt besser als
-  A, mit gekapptem Spread nicht (Lesart oben). Ob die Spike-Preise des ID-AEP erzielbar sind, ist offen: Der Index ist nicht handelbar und
-  misst die letzten 500 MW. Eine reale Ausführung über die letzten Handelsstunden (ID1/ID3)
-  würde einen Teil davon nicht einfangen.
-- **Konzentriert und regimeabhängig.** Ein großer Teil des PnL stammt aus wenigen Tagen. Die
-  Long-Prämie war nicht in allen Monaten da; mehr Flexibilität im System (Batterien) kann
-  Knappheitsspitzen dämpfen.
-- **Nicht signifikant gegen A.** Im Backtest bis Oktober 2026 lag der gepaarte Vergleich gegen A
-  unter t = 2.
-- **Datenstand.** Die Wetterhistorie des Engines wird laufend um vollständige Modellläufe
-  ergänzt, derzeit für November 2025 bis Mai 2026. Jede Ergänzung ändert die Features dieser
-  Monate und damit die Backtest-Zahlen von A und B; jede Zahl trägt die Dataset-Revision
-  (Fußzeile unter dem Ergebnis).
-- Wie beim Engine: Signal, kein Handelssystem; kein Portfoliokontext, keine Intraday-Auktionen.
+- **No out-of-sample evidence.** The rule was set after analysing A's backtest. B's backtest
+  shows what the rule would have done on this data, but it proves nothing. Only the live
+  track record below counts.
+- **Depends on the spike tail.** In the backtest to October 2026, B beat A uncapped but not
+  with the spread capped (see the reading above). Whether ID-AEP spike prices can actually be
+  captured is open: the index isn't tradable and measures the last 500 MW. Real execution
+  over the last trading hours (ID1/ID3) would miss part of it.
+- **Concentrated and regime-dependent.** A large part of the PnL comes from a few days. The
+  long premium wasn't there in every month, and more flexibility in the system (batteries)
+  can dampen scarcity spikes.
+- **Not significant against A.** In the backtest to October 2026 the paired comparison
+  against A stayed below t = 2.
+- **Data state.** The engine's weather history keeps getting filled in with complete model
+  runs, currently for November 2025 to May 2026. Each addition changes the features for those
+  months and with them the backtest numbers of A and B; every number carries the dataset
+  revision (footer under the results).
+- Same as the engine: a signal, not a trading system; no portfolio context, no intraday
+  auctions.
 
-## Vorab festgelegte Live-Auswertung
+## Pre-registered live evaluation
 
-Festgelegt vor dem ersten Live-Signal von B (Commit-Zeitpunkt dieses Abschnitts), danach
-nicht geändert; die Werte stehen in [`strats/config.py`](strats/config.py).
+Fixed before B's first live signal (commit time of this section) and not changed since; the
+values are in [`strats/config.py`](strats/config.py).
 
-- **Start:** das erste Signal nach diesem Commit. Gezählt wird jeder Liefertag, dessen Signal
-  vor 11:50 Uhr fertig war; Tage ohne Signal werden aufgeführt, nicht nachgerechnet.
-- **Auswertung nach 120 gezählten Tagen.** B ersetzt A nur, wenn B gegen A bei gleichem Risiko
-  t > 1 erreicht, ungekappt **und** mit bei ±200 €/MWh gekapptem Spread, und der maximale
-  Drawdown von B nicht schlechter ist als der von A. Sonst bleibt A.
-- **Abbruch:** Fällt der kumulierte Live-PnL von B unter das 5-%-Quantil der Backtest-Summen
-  über gleich viele Tage, wird B eingestellt.
+- **Start:** the first signal after this commit. Every delivery day counts whose signal was
+  ready before 11:50; days without a signal are listed, not backfilled.
+- **Evaluation after 120 counted days.** B replaces A only if B reaches t > 1 against A at
+  equal risk, both uncapped **and** with the spread capped at ±200 €/MWh, and B's max
+  drawdown is no worse than A's. Otherwise A stays.
+- **Stop:** If B's cumulative live PnL falls below the 5 % quantile of backtest sums over the
+  same number of days, B is shut down.
 
-## Live-Track-Record
+## Live track record
 
-- **Ablauf:** Täglich um 11:22 startet ein externer Scheduler die GitHub Action über die API
-  (11:37 als Reserve, 18:35 für die Abrechnung). Das Engine veröffentlicht sein Signal seit dem
-  08.12.2026 erst gegen 11:17 (Lauf um 11:15, Reserve 11:30), damit es dieselben Daten wie
-  sein Backtest sieht. Sie übernimmt das Signal, das das Engine
-  selbst veröffentlicht hat (`signals/` in de-power-spread), setzt die Shorts auf null und
-  committet nach `signals/` (`side` = B, `side_engine` = A). A ist damit Viertelstunde für
-  Viertelstunde der Live-Record des Engines. Push-Zeitpunkt und Lauf-Protokoll belegen, dass
-  das Signal vor Gate Closure existierte.
-- **Ersatz:** Fehlt das Signal des Engines um 11:35 noch, rechnet die Action das Engine selbst,
-  mit dessen abgelegtem Monatsmodell, falls vorhanden. Solche Tage stehen im Ledger
-  (`engine_source = own_run`) und unten im Live-Block. Bis 30.11.2026 wurde A hier immer selbst
-  gerechnet, einige Minuten nach dem Engine und damit teils auf neueren Daten; am 17.11.2026
-  wich A deshalb in einer Viertelstunde vom Engine-Record ab (−201 €).
-- **Abrechnung:** nach Veröffentlichung des ID-AEP mit der PnL-Funktion des Engines, zusammen
-  mit A, A's Shorts, immer long und den gekappten Werten (`live/ledger.csv`).
+- **Schedule:** Every day at 11:22 an external scheduler starts the GitHub Action via the API
+  (11:37 as backup, 18:35 for settlement). Since 8 Dec 2026 the engine publishes its signal
+  only around 11:17 (run at 11:15, backup 11:30), so that it sees the same data as its
+  backtest. The action takes the signal the engine published itself (`signals/` in
+  de-power-spread), sets the shorts to zero and commits to `signals/` (`side` = B,
+  `side_engine` = A). That makes A, quarter hour by quarter hour, the engine's live record.
+  Push time and run log show that the signal existed before gate closure.
+- **Fallback:** If the engine's signal is still missing at 11:35, the action runs the engine
+  itself, with its stored monthly model if there is one. Those days are marked in the ledger
+  (`engine_source = own_run`) and in the live block below. Until 30 Nov 2026 A was always
+  computed here, a few minutes after the engine and so partly on newer data; on 17 Nov 2026
+  A differed from the engine's record in one quarter hour because of that (−201 €).
+- **Settlement:** once ID-AEP is published, with the engine's PnL function, together with A,
+  A's shorts, always long and the capped values (`live/ledger.csv`).
 
 <!-- LIVE:START -->
 52 Tage abgerechnet (2026-10-19 bis 2026-12-09).
@@ -194,7 +193,7 @@ Warten auf ID-AEP: 2026-12-10, 2026-12-11
 
 <!-- LIVE:END -->
 
-## Reproduktion
+## Reproduction
 
 ```bash
 git clone --recursive https://github.com/ak16o7/de-power-strats
@@ -202,16 +201,16 @@ cd de-power-strats
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python -m pytest                       # synthetische Daten, kein Netz
-python -m strats fetch --full          # Daten seit 2025-10-01 (ohne API-Keys über freie Quellen)
-python -m strats backtest --robustness # Engine-Walk-Forward, B und Zerlegung -> reports/, README
+python -m pytest                       # synthetic data, no network
+python -m strats fetch --full          # data since 2025-10-01 (free sources if no API keys)
+python -m strats backtest --robustness # engine walk-forward, B and decomposition -> reports/, README
 ```
 
-- **Code:** `strats/rule.py` (die Regel, zwei Zeilen), `strats/analysis.py` (Backtest und
-  Zerlegung), `strats/live.py` (Signal, Abrechnung, Auswertung), `strats/report.py`.
-- **Engine:** Submodul `engine` auf festem Commit. Ein Update des Engines ändert die
-  Prognosen und wird als eigener Commit mit neuem Backtest dokumentiert.
-- **Betrieb:** Workflows in `.github/workflows`, von außen per `workflow_dispatch`-API
-  gestartet: `Live` (Signal 11:22, Reserve 11:37, Abrechnung 18:35), `Backtest` (sonntags 08:00,
-  Ergebnisblock im README), `CI`. Optionale Secrets wie beim Engine (`ENTSOE_API_KEY`,
-  `NTP_CLIENT_ID`, `NTP_CLIENT_SECRET`).
+- **Code:** `strats/rule.py` (the rule, two lines), `strats/analysis.py` (backtest and
+  decomposition), `strats/live.py` (signal, settlement, evaluation), `strats/report.py`.
+- **Engine:** submodule `engine` at a pinned commit. An engine update changes the forecasts
+  and is documented as its own commit with a new backtest.
+- **Operations:** workflows in `.github/workflows`, started from outside through the
+  `workflow_dispatch` API: `Live` (signal 11:22, backup 11:37, settlement 18:35), `Backtest`
+  (Sundays 08:00, results block in the README), `CI`. Optional secrets as for the engine
+  (`ENTSOE_API_KEY`, `NTP_CLIENT_ID`, `NTP_CLIENT_SECRET`).
