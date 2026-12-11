@@ -74,6 +74,7 @@ def leg_stats(r: pd.DataFrame, days: list[str]) -> dict:
     mwh = float(r["mwh"].sum())
     s.update({
         "without_best_days_eur": round(float(d.sum() - d.nlargest(config.BEST_DAYS).sum()), 0),
+        "best_day": {"day": str(d.idxmax()), "net_eur": round(float(d.max()), 0)} if len(d) else None,
         "top_qh_net_eur": round(float(r["net"].nlargest(config.TOP_QH).sum()), 0),
         "break_even_slippage_eur_mwh": round(float(r["gross"].sum() - r["fees"].sum()) / mwh, 2) if mwh else None,
         "sharpe_first_half": _sharpe(d.iloc[:half]),
@@ -208,7 +209,7 @@ def robustness_checks(m: pd.DataFrame, days: list[str], start: date, end: date) 
         side = np.where(m["pred"].to_numpy() > th, 1.0, 0.0)
         d = daily(leg_pnl(side, m), days)
         dc = daily(leg_pnl(side, m, config.CAPS[0]), days)
-        rows[f"threshold_{th:g}"] = {"label": f"feste Schwelle {th:g} €/MWh", "net_eur": round(float(d.sum()), 0),
+        rows[f"threshold_{th:g}"] = {"label": f"fixed threshold {th:g} €/MWh", "net_eur": round(float(d.sum()), 0),
                                      "sharpe_daily_ann": _sharpe(d), "t_daily_hac": _t(d), "capped_t": _t(dc)}
     _, m2 = engine_run(start, end, seeds=config.ROBUST_SEEDS)
     m2 = m2.set_index("ts").reindex(m["ts"]).reset_index()
@@ -216,6 +217,6 @@ def robustness_checks(m: pd.DataFrame, days: list[str], start: date, end: date) 
         d = daily(leg_pnl(s, m), days)
         dc = daily(leg_pnl(s, m, config.CAPS[0]), days)
         seeds = f"{config.ROBUST_SEEDS[0]}–{config.ROBUST_SEEDS[-1]}"
-        rows[f"seeds_{k}"] = {"label": f"{k}, Seeds {seeds}", "net_eur": round(float(d.sum()), 0),
+        rows[f"seeds_{k}"] = {"label": f"{k}, seeds {seeds}", "net_eur": round(float(d.sum()), 0),
                               "sharpe_daily_ann": _sharpe(d), "t_daily_hac": _t(d), "capped_t": _t(dc)}
     return rows

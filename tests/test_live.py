@@ -63,7 +63,7 @@ def test_late_signal_is_not_counted(planted, monkeypatch):
     monkeypatch.setattr("strats.live.now", lambda: pd.Timestamp(f"{day + timedelta(days=3)}T12:00:00", tz="UTC"))
     res = live.settle()
     assert res["settled_days"] == 0
-    assert "nicht gezählt" in (root / "live" / "SUMMARY.md").read_text()
+    assert "not counted" in (root / "live" / "SUMMARY.md").read_text()
 
 
 def test_settlement_and_legs(planted, monkeypatch):
@@ -85,7 +85,7 @@ def test_settlement_and_legs(planted, monkeypatch):
     expect = trading.pnl(sig["side"], da, ida)["net"].sum()
     assert led.loc[led["day"] == str(d1), "net_b"].iloc[0] == round(float(expect), 2)
     readme = (root / "README.md").read_text()
-    assert "2 Tage abgerechnet" in readme and "Kein Signal" in readme
+    assert "2 days settled" in readme and "No signal" in readme
     assert json.loads((root / "signals" / f"{d1}.json").read_text())["strategy"] == "B"
 
 
@@ -151,7 +151,7 @@ def test_waits_for_the_engine_then_runs_it_with_its_month_model(planted, monkeyp
                                              "net_always_long": 0.0, "mwh_b": 1.0, "qh_long": 1, "generated_at": "2026-02-18T10:20:00+00:00",
                                              "net_b_cap200": 1.0, "net_a_cap200": 1.0, "missing_exit_qh": 0,
                                              "engine_source": "own_run"}]), [])
-    assert "selbst gerechnet" in note and str(day) in note
+    assert "computed here" in note and str(day) in note
 
 
 def test_an_inconsistent_published_signal_is_not_used(planted, monkeypatch, tmp_path):
