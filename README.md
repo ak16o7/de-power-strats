@@ -127,9 +127,8 @@ premium; the capped values show the result without the spike tail.
   against A stayed below t = 2.
 - **Backtest period and data.** The backtest ends the day before B's first live signal; from
   then on the live record is the result, and no day traded live is simulated again. It reads
-  one fixed revision of the engine's weather dataset (later revisions also change past values,
-  e.g. revised installed capacity), so the weekly rerun gives the same numbers (revision in the
-  footer under the results).
+  one fixed revision of the engine's weather dataset, so the weekly rerun gives the same numbers
+  (revision in the footer under the results).
 - Same as the engine: a signal, not a trading system; no portfolio context, no intraday
   auctions.
 
