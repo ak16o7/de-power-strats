@@ -78,20 +78,19 @@ if its cumulative live PnL falls below the 5 % quantile of the backtest over the
 days.
 
 <!-- LIVE:START -->
-52 days settled (2026-10-19 to 2026-12-09). B without its best day (2026-12-07, +207,152 €): +14,775 €.
+53 days settled (2026-10-19 to 2026-12-10). B without its best day (2026-12-07, +207,152 €): +14,655 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+221,927** (+75.29 €/MWh) | +205,383 | -16,544 | +241,542 |
-| Spread capped ±200 €/MWh | +31,828 | +9,989 | | |
-| Days in profit | 14 of 52 | 16 of 52 | | |
+| Net € | **+221,806** (+74.81 €/MWh) | +207,984 | -13,823 | +237,310 |
+| Spread capped ±200 €/MWh | +31,708 | +12,590 | | |
+| Days in profit | 14 of 53 | 17 of 53 | | |
 
-Stop line after 52 days (5 % quantile of the backtest over periods of the same length): -16,582 €, not reached.
-Pre-registered evaluation after 120 counted days: 52 of 120.
+Stop line after 53 days (5 % quantile of the backtest over periods of the same length): -16,822 €, not reached.
+Pre-registered evaluation after 120 counted days: 53 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-11-26 | 2026-11-25 09:54 | 0 | +0 | +0 | -1,282 | +12,441 |
 | 2026-11-27 | 2026-11-26 09:54 | 0 | +0 | +0 | -3,089 | +12,441 |
 | 2026-11-28 | 2026-11-27 09:54 | 0 | +0 | -1,004 | +7,922 | +12,441 |
 | 2026-11-29 | 2026-11-28 09:54 | 0 | +0 | +0 | +2,305 | +12,441 |
@@ -105,8 +104,9 @@ Pre-registered evaluation after 120 counted days: 52 of 120.
 | 2026-12-07 | 2026-12-06 09:55 | 95 | +207,152 | +207,152 | +207,770 | +221,867 |
 | 2026-12-08 | 2026-12-07 09:54 | 1 | +2 | -7,517 | +7,922 | +221,869 |
 | 2026-12-09 | 2026-12-08 10:24 | 2 | +58 | -8,261 | +12,228 | +221,927 |
+| 2026-12-10 | 2026-12-09 10:24 | 7 | -120 | +2,601 | -4,232 | +221,806 |
 
-Waiting for ID-AEP: 2026-12-10, 2026-12-11
+Waiting for ID-AEP: 2026-12-11
 
 <!-- LIVE:END -->
 
