@@ -2,12 +2,18 @@
 from __future__ import annotations
 
 import os
+from datetime import date
 
 # --------------------------------------------------------------------------- paths
 SIGNALS_DIR = os.environ.get("STRATS_SIGNALS_DIR", "signals")
 LIVE_DIR = os.environ.get("STRATS_LIVE_DIR", "live")
 REPORTS_DIR = os.environ.get("STRATS_REPORTS_DIR", "reports")
 README = os.environ.get("STRATS_README", "README.md")
+
+# --------------------------------------------------------------------------- backtest vs. live
+# The backtest is hypothetical and ends the day before B's first live signal; from then on the
+# live track record is the result. The engine reads its fixed dataset revision.
+LIVE_START = date(2026, 10, 19)    # first delivery day with a live signal of B
 
 # --------------------------------------------------------------------------- strategy
 NAME = "B"
