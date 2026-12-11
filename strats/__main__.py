@@ -1,11 +1,14 @@
 """python -m strats <command>
 
   fetch      prices, load and ID-AEP into data/ (the engine's fetcher; API keys optional)
-  backtest   engine walk-forward, strategy B and its legs -> reports/, README (--robustness: more checks)
+  backtest   engine walk-forward, strategy B and its legs up to B's live start -> reports/, README
+             (--robustness: more checks)
   report     re-render reports/REPORT.md, the chart and the README from reports/backtest.json
   status     live: is a signal due now? (exists / too early / too late / due)
   signal     live: tomorrow's positions of B -> signals/YYYY-MM-DD.csv (engine window, until 11:50 local)
   settle     live: book signals whose ID-AEP is out -> live/ledger.csv, README
+  parity     recompute last week's signals of B with the engine's backtest code on the data they
+             saw; fails if a single position differs -> reports/parity.json
 """
 from __future__ import annotations
 
@@ -41,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--day", help="delivery day, default tomorrow")
     s.add_argument("--force", action="store_true", help="ignore the time window (late signals are never counted)")
     sub.add_parser("settle")
+    sub.add_parser("parity")
     a = ap.parse_args(argv)
 
     if a.cmd == "fetch":
@@ -63,6 +67,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(live.signal(_date(a.day), force=a.force), indent=1, default=str))
     if a.cmd == "settle":
         print(json.dumps(live.settle(), indent=1))
+    if a.cmd == "parity":
+        from . import parity
+        res = parity.run()
+        print(json.dumps(res, indent=1))
+        return 0 if res["identical"] else 1
     return 0
 
 

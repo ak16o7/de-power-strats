@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from datetime import date
 
 # --------------------------------------------------------------------------- paths
 SIGNALS_DIR = os.environ.get("STRATS_SIGNALS_DIR", "signals")
@@ -23,6 +24,12 @@ LABEL = "Long-only"
 # such days are marked (engine_source = own_run). Until 30 Nov 2026 every signal was an own run.
 ENGINE_REPO = os.environ.get("STRATS_ENGINE_REPO", "ak16o7/de-power-spread")
 ENGINE_FALLBACK_MIN_AFTER_ISSUE = 35
+
+# --------------------------------------------------------------------------- backtest
+# B's backtest ends the day before its first live signal; from that day on the live record is
+# the result and no day traded live is simulated again. Same fixed dataset revision as the
+# engine's backtest (dps.config.BACKTEST_HF_REVISION).
+LIVE_START = date(2026, 10, 19)    # first delivery day with a live signal of B
 
 # --------------------------------------------------------------------------- analysis
 CAPS = (200.0, 100.0)          # spread capped at +-cap EUR/MWh: PnL without the spike tail

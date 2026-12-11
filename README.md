@@ -17,18 +17,18 @@ The spread ID-AEP − DA is slightly negative in the typical quarter hour and po
 average. The average comes from a very small share of quarter hours:
 
 <!-- ANATOMY:START -->
-All 41,284 quarter hours from 2025-10-01 to 2026-12-05:
+All 41,764 quarter hours from 2025-10-01 to 2026-12-10:
 
 | ID-AEP − DA | €/MWh |
 |---|---:|
-| Mean | +3.17 |
-| **Median** | **-1.13** |
-| Mean without the outer 5 % on each side | -0.19 |
-| Mean of quarter hours with \|spread\| ≤ 100 €/MWh | -1.05 |
+| Mean | +5.57 |
+| **Median** | **-0.93** |
+| Mean without the outer 5 % on each side | +0.24 |
+| Mean of quarter hours with \|spread\| ≤ 100 €/MWh | -0.78 |
 | Share of quarter hours with ID-AEP > DA | 48 % |
-| Share of the top 1 % in the sum of all spreads | **142 %** |
+| Share of the top 1 % in the sum of all spreads | **114 %** |
 
-Spikes above +200 €/MWh: 325 quarter hours on 106 days; below −200 €/MWh: 112. They cluster in the ramp hours (chart below).
+Spikes above +200 €/MWh: 368 quarter hours on 110 days; below −200 €/MWh: 112. They cluster in the ramp hours (chart below).
 
 <!-- ANATOMY:END -->
 
@@ -60,51 +60,51 @@ guard are the engine's.
 ## Results
 
 <!-- RESULTS:START -->
-Test period 2026-01-01 to 2026-12-04 (338 days), engine walk-forward, 10 MW per quarter hour, costs 1.5 €/MWh round trip, exit ID-AEP. As of 2026-12-06.
+Backtest 2026-01-01 to 2026-10-18 (291 days), up to the day before B's first live signal: engine walk-forward, 10 MW per quarter hour, costs 1.5 €/MWh round trip, exit ID-AEP.
 
 | | **B: long-only** | A: engine | always long |
 |---|---:|---:|---:|
-| Net PnL € | +152,066 | +156,016 | +196,159 |
-| Volume MWh | 25,560 | 38,655 | 81,120 |
-| €/MWh | +5.95 | +4.04 | +2.42 |
-| Sharpe p.a. (daily) | 2.54 | 2.05 | 1.61 |
-| t (HAC, daily) | 2.40 | 1.99 | 1.30 |
-| Max drawdown € | -31,372 | -69,591 | -129,624 |
-| Worst day € | -25,713 | -30,488 | -48,138 |
-| Break-even slippage €/MWh | 7.0 | 5.0 | 3.4 |
-| Spread capped ±200 €/MWh: PnL € (t) | +89,316 (2.43) | +154,778 (3.32) | +10,323 (0.10) |
-| Spread capped ±100 €/MWh: PnL € (t) | +46,002 (1.42) | +116,902 (3.02) | -76,180 (-0.85) |
-| Without the 10 best days € | +15,856 | +5,512 | -26,913 |
+| Net PnL € | +140,667 | +135,156 | +206,818 |
+| Volume MWh | 23,978 | 37,422 | 69,830 |
+| €/MWh | +5.87 | +3.61 | +2.96 |
+| Sharpe p.a. (daily) | 2.67 | 2.00 | 2.01 |
+| t (HAC, daily) | 2.35 | 1.79 | 1.50 |
+| Max drawdown € | -29,034 | -59,881 | -129,624 |
+| Worst day € | -25,716 | -31,955 | -48,138 |
+| Break-even slippage €/MWh | 6.9 | 4.6 | 4.0 |
+| Spread capped ±200 €/MWh: PnL € (t) | +77,340 (2.43) | +141,498 (3.28) | +18,543 (0.21) |
+| Spread capped ±100 €/MWh: PnL € (t) | +36,869 (1.34) | +111,223 (3.13) | -65,790 (-0.86) |
+| Without the 10 best days € | +13,239 | -1,212 | -16,253 |
 | The 10 best quarter hours € | +56,008 | +56,008 | +77,833 |
-| Sharpe 1st / 2nd half | 0.66 / 3.86 | 1.37 / 2.55 | 0.65 / 2.47 |
-| Months in profit | 7 of 12 | 7 of 12 | 7 of 12 |
+| Sharpe 1st / 2nd half | -0.24 / 4.59 | 0.52 / 2.88 | 0.27 / 3.72 |
+| Months in profit | 5 of 10 | 6 of 10 | 7 of 10 |
 
-- **Decomposition:** A = B + A's shorts. The shorts alone: +3,950 € on 13,095 MWh (t 0.07).
-- **B vs. A:** -12 €/day; at equal risk t = 0.65; Sharpe difference +0.49, block bootstrap P(Sharpe B > A) = 0.70, 90 % interval [-0.94, 1.94].
-- **B vs. A, spread capped ±200 €/MWh:** at equal risk t = -1.45, P(Sharpe B > A) = 0.07.
-- **B vs. always long:** at equal risk t = 0.92; P(Sharpe B > always long) = 0.86, 90 % interval [-0.46, 2.37].
+- **Decomposition:** A = B + A's shorts. The shorts alone: -5,511 € on 13,445 MWh (t -0.10).
+- **B vs. A:** +19 €/day; at equal risk t = 0.80; Sharpe difference +0.67, block bootstrap P(Sharpe B > A) = 0.74, 90 % interval [-0.96, 2.31].
+- **B vs. A, spread capped ±200 €/MWh:** at equal risk t = -1.49, P(Sharpe B > A) = 0.07.
+- **B vs. always long:** at equal risk t = 0.62; P(Sharpe B > always long) = 0.78, 90 % interval [-0.83, 2.12].
 
 **Reading**
 
-- Uncapped, B has the higher Sharpe (2.54 vs. 2.05); with the spread capped, A does (3.42 vs. 2.26). So B wins on the spike tail, A on the normal quarter hours. Which view counts depends on whether the ID-AEP spike prices can actually be captured.
-- Concentration: without its 10 best days B keeps +15,856 € (10 % of the profit). The profile is right-skewed: many small losing days, a few big winning days.
-- The unconditional long premium (always long: Sharpe 1.61, capped ±200: +10,323 €) is almost entirely spike premium. B filters it with the engine's forecasts: capped at ±200, B keeps +89,316 €.
+- Uncapped, B has the higher Sharpe (2.67 vs. 2.00); with the spread capped, A does (3.80 vs. 2.40). So B wins on the spike tail, A on the normal quarter hours. Which view counts depends on whether the ID-AEP spike prices can actually be captured.
+- Concentration: without its 10 best days B keeps +13,239 € (9 % of the profit). The profile is right-skewed: many small losing days, a few big winning days.
+- The unconditional long premium (always long: Sharpe 2.01, capped ±200: +18,543 €) is almost entirely spike premium. B filters it with the engine's forecasts: capped at ±200, B keeps +77,340 €.
 
 ![PnL](reports/pnl.png)
 
-Dashed line: B's first live signal (2026-10-19). From there the orange line is B's live record (actual signals, `live/ledger.csv`), drawn from the backtest's level on that day; all other lines are the backtest.
+Dashed line: B's first live signal (2026-10-19). Up to it the lines are the backtest, from it the live record (`live/ledger.csv`: B and A from the actual signals, always long on the same days' prices). All numbers in this section are the backtest; the live numbers are under [Live track record](#live-track-record).
 
 **Robustness of B**
 
 | Variant | PnL € | Sharpe | t | t capped ±200 |
 |---|---:|---:|---:|---:|
-| fixed threshold 2 €/MWh | +142,359 | 1.82 | 1.62 | 1.71 |
-| fixed threshold 5 €/MWh | +116,482 | 1.67 | 1.53 | 1.69 |
-| fixed threshold 10 €/MWh | +102,160 | 2.01 | 1.87 | 2.23 |
-| B, seeds 5–9 | +141,087 | 2.00 | 1.84 | 2.25 |
-| A, seeds 5–9 | +152,649 | 1.77 | 1.70 | 3.31 |
+| fixed threshold 2 €/MWh | +137,336 | 2.00 | 1.66 | 1.89 |
+| fixed threshold 5 €/MWh | +123,005 | 2.07 | 1.76 | 2.03 |
+| fixed threshold 10 €/MWh | +107,319 | 2.35 | 2.04 | 2.53 |
+| B, seeds 5–9 | +126,529 | 1.89 | 1.59 | 2.00 |
+| A, seeds 5–9 | +105,627 | 1.35 | 1.21 | 3.00 |
 
-<sub>Engine 1c5cfaf, dataset revision e797a81, code 306b9f7. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
+<sub>Engine fc7bd62, dataset revision 26ab842, code 90ecff5. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
 
 <!-- RESULTS:END -->
 
@@ -125,10 +125,11 @@ premium; the capped values show the result without the spike tail.
   can dampen scarcity spikes.
 - **Not significant against A.** In the backtest to October 2026 the paired comparison
   against A stayed below t = 2.
-- **Data state.** The engine's weather history keeps getting filled in with complete model
-  runs, currently for November 2025 to May 2026. Each addition changes the features for those
-  months and with them the backtest numbers of A and B; every number carries the dataset
-  revision (footer under the results).
+- **Backtest period and data.** The backtest ends the day before B's first live signal; from
+  then on the live record is the result, and no day traded live is simulated again. It reads
+  one fixed revision of the engine's weather dataset (later revisions also change past values,
+  e.g. revised installed capacity), so the weekly rerun gives the same numbers (revision in the
+  footer under the results).
 - Same as the engine: a signal, not a trading system; no portfolio context, no intraday
   auctions.
 
@@ -161,6 +162,11 @@ values are in [`strats/config.py`](strats/config.py).
   A differed from the engine's record in one quarter hour because of that (−201 €).
 - **Settlement:** once ID-AEP is published, with the engine's PnL function, together with A,
   A's shorts, always long and the capped values (`live/ledger.csv`).
+- **Parity with the backtest:** every Sunday the signals of the past week are recomputed with
+  the engine's backtest code on the data each signal saw (dataset revisions recorded in the
+  signal's `.json`), shorts set to zero. The run fails if a single position of A or B differs
+  (`reports/parity.json`). Checked from delivery day 9 Dec 2026, the engine's first signal after
+  its last implementation fix.
 
 <!-- LIVE:START -->
 53 days settled (2026-10-19 to 2026-12-10). B without its best day (2026-12-07, +207,152 €): +14,655 €.
@@ -206,13 +212,16 @@ pip install -r requirements-dev.txt
 python -m pytest                       # synthetic data, no network
 python -m strats fetch --full          # data since 2025-10-01 (free sources if no API keys)
 python -m strats backtest --robustness # engine walk-forward, B and decomposition -> reports/, README
+python -m strats parity                # last week's signals against the backtest code
 ```
 
 - **Code:** `strats/rule.py` (the rule, two lines), `strats/analysis.py` (backtest and
-  decomposition), `strats/live.py` (signal, settlement, evaluation), `strats/report.py`.
+  decomposition), `strats/live.py` (signal, settlement, evaluation), `strats/parity.py`,
+  `strats/report.py`.
 - **Engine:** submodule `engine` at a pinned commit. An engine update changes the forecasts
   and is documented as its own commit with a new backtest.
 - **Operations:** workflows in `.github/workflows`, started from outside through the
   `workflow_dispatch` API: `Live` (signal 11:22, backup 11:37, settlement 18:35), `Backtest`
-  (Sundays 08:00, results block in the README), `CI`. Optional secrets as for the engine
+  (Sundays 08:00: backtest on its fixed data, live record on the chart up to the newest day,
+  parity check; results block in the README), `CI`. Optional secrets as for the engine
   (`ENTSOE_API_KEY`, `NTP_CLIENT_ID`, `NTP_CLIENT_SECRET`).

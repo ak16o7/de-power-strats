@@ -1,6 +1,6 @@
 """Backtest of B: the engine's walk-forward (de-power-spread, unchanged), its positions with
-the shorts removed, and the breakdown into legs. Writes reports/backtest.json and
-reports/daily.csv; strats.report renders them.
+the shorts removed, and the breakdown into legs, up to the day before B's first live signal.
+Writes reports/backtest.json and reports/daily.csv; strats.report renders them.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def engine_run(start: date, end: date, seeds: tuple[int, ...] | None = None) -> 
     try:
         if seeds is not None:
             dconf.MODEL_SEEDS = tuple(seeds)
-        out = engine_backtest.run(start, end)
+        out = engine_backtest.run(start, end, live_start=config.LIVE_START)
         res = pd.read_parquet(Path(dconf.REPORTS_DIR) / "backtest.parquet")
     finally:
         dconf.MODEL_SEEDS = old
@@ -152,8 +152,10 @@ def _git(path: Path) -> str | None:
 
 # --------------------------------------------------------------------------- run
 def run(start: date | None = None, end: date | None = None, robustness: bool = False) -> dict:
+    """B's backtest up to the day before its first live signal (config.LIVE_START)."""
     start = start or dconf.START
-    end = end or engine_backtest.default_end()
+    newest = engine_backtest.default_end()
+    end = min(end or newest, config.LIVE_START)
     eng, m = engine_run(start, end)
     days = sorted(m["day"].unique())
     sides = rule.legs(m["side_a"].to_numpy())
@@ -162,6 +164,7 @@ def run(start: date | None = None, end: date | None = None, robustness: bool = F
     out = {
         "generated_at": now().isoformat(),
         "test_period": {"from": days[0], "to": days[-1], "days": len(days)},
+        "live_start": str(config.LIVE_START),
         "assumptions": eng["assumptions"],
         "engine_months": [{k: mo[k] for k in ("month", "train_days", "train_last_day", "threshold")} for mo in eng["months"]],
         "legs": {k: leg_stats(r, days) for k, r in pnl.items()},
@@ -182,7 +185,7 @@ def run(start: date | None = None, end: date | None = None, robustness: bool = F
     for k in ("B", "A", "always_long"):
         for mo, v in dly[k].groupby(months).sum().items():
             out["monthly"].setdefault(mo, {})[k] = round(float(v), 0)
-    out["anatomy"] = anatomy(start, end)
+    out["anatomy"] = anatomy(start, max(end, newest))      # the market, on every day with prices
     if robustness:
         out["robustness"] = robustness_checks(m, days, start, end)
     out["provenance"] = {"strats_commit": _git(ROOT), "engine_commit": _git(ENGINE),

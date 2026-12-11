@@ -45,3 +45,24 @@ def test_report_renders(planted):
     assert (root / "reports" / "pnl.png").stat().st_size > 10_000
     assert "Months" in (root / "reports" / "REPORT.md").read_text()
     json.loads((root / "reports" / "backtest.json").read_text())
+
+
+def test_backtest_ends_the_day_before_b_goes_live(planted, monkeypatch):
+    """No day traded live is simulated again; the chart continues each line with the live record."""
+    from datetime import timedelta
+    from strats import config
+    root, start, end = planted
+    live_start = end - timedelta(days=20)
+    monkeypatch.setattr(config, "LIVE_START", live_start)
+    bt = analysis.run(start, end)
+    assert bt["test_period"]["to"] == str(live_start - timedelta(days=1)) and bt["live_start"] == str(live_start)
+    d = pd.read_csv(root / "reports" / "daily.csv")
+    assert d["day"].max() == str(live_start - timedelta(days=1))
+    assert bt["anatomy"]["to"] == str(end)                 # the market description keeps every day
+    led = pd.DataFrame({"day": [str(live_start + timedelta(days=i)) for i in range(8)], "late": False,
+                        "net_b": 100.0, "net_a": 50.0, "net_always_long": -20.0})
+    (root / "live").mkdir(exist_ok=True)
+    led.to_csv(root / "live" / "ledger.csv", index=False)
+    body = report.run()
+    assert "up to the day before B's first live signal" in body and f"first live signal ({live_start})" in body
+    assert (root / "reports" / "pnl.png").stat().st_size > 10_000

@@ -26,42 +26,50 @@ BLUE = "#2a78d6"
 NAMES = {"B": "B: long-only", "A": "A: engine (long/short)", "always_long": "always long"}
 
 
-LIVE_COLOR = "#eb6834"
+LIVE_COLS = {"net_b": "B", "net_a": "A", "net_always_long": "always_long"}
 
 
-def live_daily(ledger_path: Path | None = None) -> pd.Series:
-    """B's net PnL per counted live day (late signals never count), indexed by delivery day."""
+def live_daily(ledger_path: Path | None = None) -> pd.DataFrame:
+    """Counted live days (late signals never count): B, A and always long per delivery day."""
     p = ledger_path or Path(config.LIVE_DIR) / "ledger.csv"
     if not p.is_file():
-        return pd.Series(dtype="float64")
+        return pd.DataFrame(columns=list(LIVE_COLS.values()), dtype="float64")
     lg = pd.read_csv(p, dtype={"day": str})
     lg = lg[~lg["late"].astype(bool)]
-    return lg.groupby(pd.to_datetime(lg["day"]))["net_b"].sum().astype("float64")
+    return lg.groupby(pd.to_datetime(lg["day"]))[list(LIVE_COLS)].sum().rename(columns=LIVE_COLS).astype("float64")
 
 
-def chart(daily: pd.DataFrame, an: dict, out: Path, live: pd.Series | None = None) -> None:
-    """Backtest legs. With `live`: a dashed line at B's first live day and B's live record from
-    there, starting at the backtest's level on the day before."""
+def chart(daily: pd.DataFrame, an: dict, out: Path, live: pd.DataFrame | None = None,
+          live_start: str | None = None) -> None:
+    """Cumulative PnL of B, A and always long. Each line is the backtest up to the day before
+    `live_start` and the live record from then on (B and A from the actual signals, always long
+    on the same days' prices); a dashed line marks the switch."""
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 7.2), gridspec_kw={"height_ratios": [3, 2]}, facecolor=SURFACE)
-    x = pd.to_datetime(daily.index)
-    with_live = live is not None and len(live)
+    d = daily[list(NAMES)].copy()
+    d.index = pd.to_datetime(d.index)
+    switch = pd.Timestamp(live_start) if live_start and live is not None and len(live) else None
+    if switch is not None:
+        d = pd.concat([d[d.index < switch], live[live.index >= switch][list(NAMES)]])
+    d = d.reindex(pd.date_range(d.index.min(), d.index.max(), freq="D"), fill_value=0.0)
     for k, color, ls, lw in (("always_long", INK2, "--", 1.2), ("A", INK, "-", 1.4), ("B", BLUE, "-", 2.0)):
-        name = "B: long-only, backtest" if k == "B" and with_live else NAMES[k]
-        ax1.plot(x, daily[k].cumsum() / 1e3, color=color, ls=ls, lw=lw, label=name)
-    if with_live:
-        start = live.index.min()
-        base = float(daily["B"][x < start].sum()) / 1e3
-        lv = live.reindex(pd.date_range(start, live.index.max(), freq="D"), fill_value=0.0)
-        lc = base + lv.cumsum() / 1e3
-        ax1.plot([start - pd.Timedelta(days=1), *lc.index], [base, *lc.to_numpy()], color=LIVE_COLOR, lw=2.2,
-                 label="B, live (actual signals)", zorder=4)
-        ax1.axvline(start, color=INK2, lw=0.9, ls="--")
-        ax1.annotate(f"Live start {start:%-d %b %Y}", (start, 1), xycoords=("data", "axes fraction"),
-                     xytext=(4, -4), textcoords="offset points", va="top", fontsize=8, color=INK2)
+        cum = d[k].cumsum() / 1e3
+        ax1.plot(cum.index, cum.to_numpy(), color=color, ls=ls, lw=lw, label=NAMES[k])
+    title = "Backtest: 10 MW per quarter hour, exit ID-AEP, after costs"
+    if switch is not None:
+        cum = d["B"].cumsum() / 1e3
+        before = cum[cum.index < switch]
+        bt_end = float(before.iloc[-1]) if len(before) else 0.0
+        ax1.axvline(switch, color=INK2, lw=0.9, ls="--")
+        ax1.annotate(f"Backtest: B {_fmt(bt_end, 1, True)} k€", (switch, 1), xycoords=("data", "axes fraction"),
+                     xytext=(-5, -2), textcoords="offset points", ha="right", va="top", fontsize=8, color=INK)
+        ax1.annotate(f"Live from {switch:%-d %b %Y}: B {_fmt(float(cum.iloc[-1]) - bt_end, 1, True)} k€", (switch, 1),
+                     xycoords=("data", "axes fraction"), xytext=(5, -2), textcoords="offset points", ha="left",
+                     va="top", fontsize=8, color=INK)
+        title = "Backtest, then live: 10 MW per quarter hour, exit ID-AEP, after costs"
     ax1.axhline(0, color=GRID, lw=1)
     ax1.set_ylabel("cumulative net PnL, k€")
-    ax1.set_title("Backtest: 10 MW per quarter hour, exit ID-AEP, after costs", loc="left", fontsize=11, color=INK)
-    ax1.legend(frameon=False, loc="upper left")
+    ax1.set_title(title, loc="left", fontsize=11, color=INK)
+    ax1.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.93))
     if an.get("by_hour"):
         h = pd.DataFrame(an["by_hour"]).T.sort_index()
         h.index = h.index.astype(int)
@@ -194,14 +202,17 @@ def readme_results(bt: dict, image: str = "reports/pnl.png", live_start: str | N
     tp = bt["test_period"]
     a = bt["assumptions"]
     rt = 2 * a["fee_eur_mwh_per_leg"] + a["slippage_eur_mwh"]
-    L = [f"Test period {tp['from']} to {tp['to']} ({tp['days']} days), engine walk-forward, "
-         f"{_fmt(a['size_mw'])} MW per quarter hour, costs {_fmt(rt, 1)} €/MWh round trip, exit ID-AEP. "
-         f"As of {bt['generated_at'][:10]}.", ""]
+    until = ""
+    if bt.get("live_start") and pd.Timestamp(tp["to"]) + pd.Timedelta(days=1) == pd.Timestamp(bt["live_start"]):
+        until = ", up to the day before B's first live signal"
+    L = [f"Backtest {tp['from']} to {tp['to']} ({tp['days']} days){until}: engine walk-forward, "
+         f"{_fmt(a['size_mw'])} MW per quarter hour, costs {_fmt(rt, 1)} €/MWh round trip, exit ID-AEP.", ""]
     L += key_table(bt) + [""] + comparison_lines(bt) + [""] + ["**Reading**", ""] + reading(bt) + ["", f"![PnL]({image})", ""]
     if live_start:
-        L += [f"Dashed line: B's first live signal ({live_start}). From there the orange line is B's live record "
-              "(actual signals, `live/ledger.csv`), drawn from the backtest's level on that day; all other lines are "
-              "the backtest.", ""]
+        L += [f"Dashed line: B's first live signal ({live_start}). Up to it the lines are the backtest, from it the "
+              "live record (`live/ledger.csv`: B and A from the actual signals, always long on the same days' "
+              "prices). All numbers in this section are the backtest; the live numbers are under "
+              "[Live track record](#live-track-record).", ""]
     rob = bt.get("robustness")
     if rob:
         L += ["**Robustness of B**", "", "| Variant | PnL € | Sharpe | t | t capped ±200 |", "|---|---:|---:|---:|---:|"]
@@ -238,9 +249,10 @@ def run(readme: bool = True) -> str:
     bt = json.loads((rep / "backtest.json").read_text())
     daily = pd.read_csv(rep / "daily.csv", index_col="day")
     live = live_daily()
-    chart(daily, bt.get("anatomy", {}), rep / "pnl.png", live=live)
+    live_start = bt.get("live_start") if len(live) else None
+    chart(daily, bt.get("anatomy", {}), rep / "pnl.png", live=live, live_start=live_start)
     (rep / "REPORT.md").write_text(report_markdown(bt))
-    body = readme_results(bt, live_start=str(live.index.min().date()) if len(live) else None)
+    body = readme_results(bt, live_start=live_start)
     if readme:
         update_section(Path(config.README), "RESULTS", body)
         update_section(Path(config.README), "ANATOMY", anatomy_markdown(bt.get("anatomy", {})))
