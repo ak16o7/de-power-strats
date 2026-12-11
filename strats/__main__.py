@@ -4,6 +4,7 @@
   backtest   engine walk-forward, strategy B and its legs -> reports/, README (--robustness: more checks)
   report     re-render reports/REPORT.md, the chart and the README from reports/backtest.json
   verify     rerun the frozen backtest; fails if any number differs from reports/backtest.json
+  track      chart of B's backtest followed by its live record -> reports/track.png
   status     live: is a signal due now? (exists / too early / too late / due)
   signal     live: tomorrow's positions of B -> signals/YYYY-MM-DD.csv (engine window, until 11:50 local)
   settle     live: book signals whose ID-AEP is out -> live/ledger.csv, README
@@ -37,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--robustness", action="store_true", help="fixed thresholds and a second set of model seeds")
     sub.add_parser("report")
     sub.add_parser("verify")
+    sub.add_parser("track")
     st = sub.add_parser("status")
     st.add_argument("--github-output", action="store_true", help="append due=true|false to $GITHUB_OUTPUT")
     s = sub.add_parser("signal")
@@ -59,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
         diff = analysis.verify()
         print("\n".join(diff) if diff else "backtest reproduced: every number matches reports/backtest.json")
         return 1 if diff else 0
+    if a.cmd == "track":
+        print(report.track())
     if a.cmd == "status":
         res = live.status()
         print(json.dumps(res, indent=1))

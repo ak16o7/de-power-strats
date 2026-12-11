@@ -200,6 +200,20 @@ def report_markdown(bt: dict) -> str:
     return "\n".join(L)
 
 
+def track(out: Path | None = None) -> dict:
+    """Redraw reports/track.png: B's frozen backtest (reports/daily.csv), then its live record."""
+    from dps.report import track_chart
+    rep = Path(config.REPORTS_DIR)
+    daily = pd.read_csv(rep / "daily.csv", index_col="day")["B"]
+    lp = Path(config.LIVE_DIR) / "ledger.csv"
+    ledger = (pd.read_csv(lp, dtype={"day": str}).rename(columns={"net_b": "net_eur"}) if lp.is_file()
+              else pd.DataFrame(columns=["day", "late", "net_eur"]))
+    bt = json.loads((rep / "backtest.json").read_text())
+    shim = {"strategies": {"model": {"t_daily_hac": bt["legs"]["B"]["t_daily_hac"]}}}
+    return track_chart(daily, ledger, out or rep / "track.png", config.LIVE_START, shim,
+                       title="Strategy B (long-only): backtest, then live")
+
+
 def run(readme: bool = True) -> str:
     rep = Path(config.REPORTS_DIR)
     bt = json.loads((rep / "backtest.json").read_text())
