@@ -32,7 +32,7 @@ def test_live_signal_equals_backtest(planted, monkeypatch):
     day = end - timedelta(days=9)
     bt = eng[(eng["strategy"] == "model") & (eng["day"] == str(day))].set_index("ts")["side"]
     assert len(bt) and (bt > 0).any()
-    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=engine_live.WINDOW_OPENS_MIN_AFTER_ISSUE)).isoformat())
+    monkeypatch.setenv("DPS_NOW", issue_time(day).isoformat())
     out = live.signal(day)
     assert out["status"] == "written" and not out["late"] and out["engine_source"] == "own_run"
     sig = pd.read_csv(root / "signals" / f"{day}.csv")
@@ -46,7 +46,7 @@ def test_status_gate(planted, monkeypatch):
     root, start, end = planted
     day = end - timedelta(days=4)
     issue = issue_time(day)
-    for minutes, expect in ((-30, "too early"), (5, "too early"), (12, "due"), (49, "due"), (51, "too late")):
+    for minutes, expect in ((-30, "too early"), (-10, "due"), (49, "due"), (51, "too late")):
         monkeypatch.setenv("DPS_NOW", (issue + pd.Timedelta(minutes=minutes)).isoformat())
         assert live.status(day)["status"] == expect, minutes
 
@@ -63,7 +63,7 @@ def test_late_signal_is_not_counted(planted, monkeypatch):
     monkeypatch.setattr("strats.live.now", lambda: pd.Timestamp(f"{day + timedelta(days=3)}T12:00:00", tz="UTC"))
     res = live.settle()
     assert res["settled_days"] == 0
-    assert "not counted" in (root / "live" / "SUMMARY.md").read_text()
+    assert "nicht gezählt" in (root / "live" / "SUMMARY.md").read_text()
 
 
 def test_settlement_and_legs(planted, monkeypatch):
@@ -71,7 +71,7 @@ def test_settlement_and_legs(planted, monkeypatch):
     monkeypatch.setattr(config, "ENGINE_FALLBACK_MIN_AFTER_ISSUE", -60)
     d1, d2 = end - timedelta(days=8), end - timedelta(days=6)        # d1 + 1 day has no signal
     for d in (d1, d2):
-        monkeypatch.setenv("DPS_NOW", (issue_time(d) + pd.Timedelta(minutes=engine_live.WINDOW_OPENS_MIN_AFTER_ISSUE)).isoformat())
+        monkeypatch.setenv("DPS_NOW", (issue_time(d) - pd.Timedelta(minutes=5)).isoformat())
         assert live.signal(d)["status"] == "written"
     monkeypatch.setenv("DPS_NOW", f"{d2 + timedelta(days=3)}T12:00:00+00:00")
     res = live.settle()
@@ -85,7 +85,7 @@ def test_settlement_and_legs(planted, monkeypatch):
     expect = trading.pnl(sig["side"], da, ida)["net"].sum()
     assert led.loc[led["day"] == str(d1), "net_b"].iloc[0] == round(float(expect), 2)
     readme = (root / "README.md").read_text()
-    assert "2 days settled" in readme and "No signal" in readme
+    assert "2 Tage abgerechnet" in readme and "Kein Signal" in readme
     assert json.loads((root / "signals" / f"{d1}.json").read_text())["strategy"] == "B"
 
 
@@ -111,14 +111,14 @@ def test_b_is_built_from_the_published_engine_signal(planted, monkeypatch, tmp_p
     """The engine's own record is the source of A: no engine run here, positions identical."""
     root, start, end = planted
     day = end - timedelta(days=9)
-    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=engine_live.WINDOW_OPENS_MIN_AFTER_ISSUE)).isoformat())
+    monkeypatch.setenv("DPS_NOW", issue_time(day).isoformat())
     monkeypatch.setattr(dconf, "SIGNALS_DIR", str(tmp_path / "spread_signals"))   # de-power-spread's repo
     monkeypatch.setattr(dconf, "LIVE_DIR", str(tmp_path / "spread_live"))
     assert engine_live.signal(day)["status"] == "written"
     serve(monkeypatch, signals=tmp_path / "spread_signals")
     runs = []
     monkeypatch.setattr(engine_live, "signal", lambda *a, **k: runs.append(a) or {"status": "x"})
-    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=17)).isoformat())
+    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=8)).isoformat())
     out = live.signal(day)
     assert out["status"] == "written" and out["engine_source"] == "published" and runs == []
     a = pd.read_csv(tmp_path / "spread_signals" / f"{day}.csv")
@@ -134,7 +134,7 @@ def test_waits_for_the_engine_then_runs_it_with_its_month_model(planted, monkeyp
     # de-power-spread has fitted this month's model (signal of d0) but not yet published day's signal
     monkeypatch.setattr(dconf, "SIGNALS_DIR", str(tmp_path / "spread_signals"))
     monkeypatch.setattr(dconf, "LIVE_DIR", str(tmp_path / "spread_live"))
-    monkeypatch.setenv("DPS_NOW", (issue_time(d0) + pd.Timedelta(minutes=engine_live.WINDOW_OPENS_MIN_AFTER_ISSUE)).isoformat())
+    monkeypatch.setenv("DPS_NOW", issue_time(d0).isoformat())
     assert engine_live.signal(d0)["status"] == "written"
     serve(monkeypatch, signals=tmp_path / "spread_signals", models=tmp_path / "spread_live" / "models")
     monkeypatch.setattr(dconf, "SIGNALS_DIR", str(tmp_path / "scratch_signals"))  # this repo's scratch folder
@@ -151,7 +151,7 @@ def test_waits_for_the_engine_then_runs_it_with_its_month_model(planted, monkeyp
                                              "net_always_long": 0.0, "mwh_b": 1.0, "qh_long": 1, "generated_at": "2026-02-18T10:20:00+00:00",
                                              "net_b_cap200": 1.0, "net_a_cap200": 1.0, "missing_exit_qh": 0,
                                              "engine_source": "own_run"}]), [])
-    assert "computed here" in note and str(day) in note
+    assert "selbst gerechnet" in note and str(day) in note
 
 
 def test_an_inconsistent_published_signal_is_not_used(planted, monkeypatch, tmp_path):

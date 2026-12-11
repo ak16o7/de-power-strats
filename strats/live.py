@@ -25,11 +25,10 @@ import pandas as pd
 import requests
 
 from . import ENGINE, analysis, config, rule
-from .report import _fmt
 from dps import config as dconf
 from dps import live as engine_live
 from dps import store
-from dps.report import update_section
+from dps.report import _fmt, update_section
 from dps.util import BERLIN, gate_closure, issue_time, now, qh_index, spread_known_at
 
 LOG = logging.getLogger(__name__)
@@ -234,7 +233,7 @@ def settle() -> dict:
     ledger.to_csv(live / "ledger.csv", index=False)
     missing = engine_live.missing_days(signal_days, t)
     body = live_markdown(ledger, pending, missing)
-    (live / "SUMMARY.md").write_text("# Live track record: B (long-only)\n\n" + body)
+    (live / "SUMMARY.md").write_text("# Live-Track-Record: B (Long-only)\n\n" + body)
     update_section(Path(config.README), "LIVE", body)
     counted = ledger[~ledger["late"].astype(bool)] if not ledger.empty else ledger
     return {"settled_days": int(len(counted)), "pending": pending, "missing": missing,
@@ -243,7 +242,7 @@ def settle() -> dict:
 
 
 def _days(n: int) -> str:
-    return f"{n} day" if n == 1 else f"{n} days"
+    return f"{n} Tag" if n == 1 else f"{n} Tage"
 
 
 def live_markdown(ledger: pd.DataFrame, pending: list[str], missing: list[str] = ()) -> str:
@@ -252,51 +251,48 @@ def live_markdown(ledger: pd.DataFrame, pending: list[str], missing: list[str] =
     late = ledger[ledger["late"].astype(bool)] if not ledger.empty else ledger
     notes = []
     if len(late):
-        notes.append(f"Finished after 11:50 and therefore not counted: {', '.join(late['day'])}")
+        notes.append(f"Nach 11:50 fertig und deshalb nicht gezählt: {', '.join(late['day'])}")
     own = ledger[ledger["engine_source"] == "own_run"] if "engine_source" in ledger and not ledger.empty else ledger.iloc[0:0]
     if len(own):
-        notes.append("Engine signal computed here because de-power-spread had not published one by 11:35 "
-                     f"(A can differ from the engine's record): {', '.join(own['day'])}")
+        notes.append("Engine-Signal selbst gerechnet, weil de-power-spread bis 11:35 keins veröffentlicht hatte "
+                     f"(A kann vom Engine-Record abweichen): {', '.join(own['day'])}")
     if missing:
-        notes.append(f"No signal (no run started in time, or the data guard blocked; reason in the Actions log): {', '.join(missing)}")
+        notes.append(f"Kein Signal (kein Lauf rechtzeitig gestartet oder Data Guard, Grund im Actions-Log): {', '.join(missing)}")
     if pending:
-        notes.append(f"Waiting for ID-AEP: {', '.join(pending)}")
+        notes.append(f"Warten auf ID-AEP: {', '.join(pending)}")
     tail = "".join(f"\n\n{n}" for n in notes)
     if counted.empty:
-        return ("_No settled day yet. Signals are in `signals/`; they are settled once the ID-AEP is "
-                "published._" + tail + "\n")
+        return ("_Noch kein abgerechneter Tag. Signale liegen in `signals/`, abgerechnet wird, sobald der ID-AEP "
+                "veröffentlicht ist._" + tail + "\n")
     n = len(counted)
     b, a = counted["net_b"], counted["net_a"]
     mwh = float(counted["mwh_b"].sum())
     per = f" ({f(b.sum() / mwh, 2, True)} €/MWh)" if mwh else ""
     cap = f"net_b_cap{int(CAP)}"
-    bd = b.set_axis(counted["day"])
-    best = (f" B without its best day ({bd.idxmax()}, {f(bd.max(), 0, True)} €): {f(bd.sum() - bd.max(), 0, True)} €."
-            if n > 1 else "")
     lines = [
-        f"{_days(n)} settled ({counted['day'].min()} to {counted['day'].max()}).{best}", "",
-        "| | B: long-only | A: engine (reference) | A's shorts | Always long |", "|---|---:|---:|---:|---:|",
-        f"| Net € | **{f(b.sum(), 0, True)}**{per} | {f(a.sum(), 0, True)} | {f(counted['net_a_short'].sum(), 0, True)} | "
+        f"{_days(n)} abgerechnet ({counted['day'].min()} bis {counted['day'].max()}).", "",
+        "| | B: Long-only | A: Engine (Referenz) | A's Shorts | immer long |", "|---|---:|---:|---:|---:|",
+        f"| Netto € | **{f(b.sum(), 0, True)}**{per} | {f(a.sum(), 0, True)} | {f(counted['net_a_short'].sum(), 0, True)} | "
         f"{f(counted['net_always_long'].sum(), 0, True)} |",
-        f"| Spread capped ±{int(CAP)} €/MWh | {f(counted[cap].sum(), 0, True)} | "
+        f"| Spread gekappt ±{int(CAP)} €/MWh | {f(counted[cap].sum(), 0, True)} | "
         f"{f(counted[f'net_a_cap{int(CAP)}'].sum(), 0, True)} | | |",
-        f"| Days in profit | {int((b > 0).sum())} of {n} | {int((a > 0).sum())} of {n} | | |", "",
+        f"| Tage im Plus | {int((b > 0).sum())} von {n} | {int((a > 0).sum())} von {n} | | |", "",
     ]
     kl = kill_line(counted)
     if kl is not None:
-        state = "breached: B is shut down" if b.sum() < kl else "not reached"
-        lines.append(f"Stop line after {_days(n)} ({f(100 * config.KILL_QUANTILE, 0)} % quantile of the backtest over "
-                     f"periods of the same length): {f(kl, 0, True)} €, {state}.")
+        state = "unterschritten: B wird eingestellt" if b.sum() < kl else "nicht erreicht"
+        lines.append(f"Abbruchgrenze nach {_days(n)} ({f(100 * config.KILL_QUANTILE, 0)}-%-Quantil des Backtests über "
+                     f"gleich lange Zeiträume): {f(kl, 0, True)} €, {state}.")
     ev = evaluation(counted)
     if ev is None:
-        lines.append(f"Pre-registered evaluation after {config.EVAL_LIVE_DAYS} counted days: {n} of "
+        lines.append(f"Vorab festgelegte Auswertung nach {config.EVAL_LIVE_DAYS} gezählten Tagen: {n} von "
                      f"{config.EVAL_LIVE_DAYS}.")
     else:
-        verdict = "B replaces A" if ev["b_replaces_a"] else "A stays"
-        lines.append(f"Evaluation after {config.EVAL_LIVE_DAYS} days: t at equal risk {f(ev['t_equal_risk'], 2)}, "
-                     f"capped {f(ev['t_equal_risk_capped'], 2)}; max drawdown B {f(ev['maxdd_b'], 0, True)} €, "
+        verdict = "B ersetzt A" if ev["b_replaces_a"] else "A bleibt"
+        lines.append(f"Auswertung nach {config.EVAL_LIVE_DAYS} Tagen: t bei gleichem Risiko {f(ev['t_equal_risk'], 2)}, "
+                     f"gekappt {f(ev['t_equal_risk_capped'], 2)}; Max. Drawdown B {f(ev['maxdd_b'], 0, True)} €, "
                      f"A {f(ev['maxdd_a'], 0, True)} €. **{verdict}.**")
-    lines += ["", "| Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |",
+    lines += ["", "| Liefertag | Signal fertig (UTC) | Long-Viertelstunden | B € | A € | immer long € | B kumuliert € |",
               "|---|---|---:|---:|---:|---:|---:|"]
     cum = b.cumsum()
     for i, r in counted.tail(14).iterrows():

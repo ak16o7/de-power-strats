@@ -40,9 +40,8 @@ def test_report_renders(planted):
     analysis.run(start, end)
     body = report.run()
     text = (root / "README.md").read_text()
-    assert "B: long-only" in body and "nan" not in body.lower()
-    assert "best day (" in body
-    assert "Median" in text and "B: long-only" in text
+    assert "B: Long-only" in body and "nan" not in body.lower()
+    assert "Median" in text and "B: Long-only" in text
     assert (root / "reports" / "pnl.png").stat().st_size > 10_000
-    assert "Months" in (root / "reports" / "REPORT.md").read_text()
+    assert "Monate" in (root / "reports" / "REPORT.md").read_text()
     json.loads((root / "reports" / "backtest.json").read_text())

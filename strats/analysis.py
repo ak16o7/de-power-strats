@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 import logging
 import subprocess
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -74,7 +74,6 @@ def leg_stats(r: pd.DataFrame, days: list[str]) -> dict:
     mwh = float(r["mwh"].sum())
     s.update({
         "without_best_days_eur": round(float(d.sum() - d.nlargest(config.BEST_DAYS).sum()), 0),
-        "best_day": {"day": str(d.idxmax()), "net_eur": round(float(d.max()), 0)} if len(d) else None,
         "top_qh_net_eur": round(float(r["net"].nlargest(config.TOP_QH).sum()), 0),
         "break_even_slippage_eur_mwh": round(float(r["gross"].sum() - r["fees"].sum()) / mwh, 2) if mwh else None,
         "sharpe_first_half": _sharpe(d.iloc[:half]),
@@ -128,7 +127,7 @@ def anatomy(start: date, end: date) -> dict:
                             "down": (s < -config.SPIKE_EUR_MWH).groupby(hour).sum()})
     trim = s[(s > s.quantile(0.05)) & (s < s.quantile(0.95))]
     return {
-        "from": str(start), "to": str(end - timedelta(days=1)), "quarter_hours": int(len(s)),
+        "from": str(start), "to": str(end), "quarter_hours": int(len(s)),
         "mean": round(float(s.mean()), 2), "median": round(float(s.median()), 2),
         "trimmed_mean_5": round(float(trim.mean()), 2), "body_mean_abs_le_100": round(float(body.mean()), 2),
         "share_positive": round(float((s > 0).mean()), 3),
@@ -154,7 +153,7 @@ def _git(path: Path) -> str | None:
 # --------------------------------------------------------------------------- run
 def run(start: date | None = None, end: date | None = None, robustness: bool = False) -> dict:
     start = start or dconf.START
-    end = end or config.LIVE_START
+    end = end or engine_backtest.default_end()
     eng, m = engine_run(start, end)
     days = sorted(m["day"].unique())
     sides = rule.legs(m["side_a"].to_numpy())
@@ -209,7 +208,7 @@ def robustness_checks(m: pd.DataFrame, days: list[str], start: date, end: date) 
         side = np.where(m["pred"].to_numpy() > th, 1.0, 0.0)
         d = daily(leg_pnl(side, m), days)
         dc = daily(leg_pnl(side, m, config.CAPS[0]), days)
-        rows[f"threshold_{th:g}"] = {"label": f"fixed threshold {th:g} €/MWh", "net_eur": round(float(d.sum()), 0),
+        rows[f"threshold_{th:g}"] = {"label": f"feste Schwelle {th:g} €/MWh", "net_eur": round(float(d.sum()), 0),
                                      "sharpe_daily_ann": _sharpe(d), "t_daily_hac": _t(d), "capped_t": _t(dc)}
     _, m2 = engine_run(start, end, seeds=config.ROBUST_SEEDS)
     m2 = m2.set_index("ts").reindex(m["ts"]).reset_index()
@@ -217,36 +216,6 @@ def robustness_checks(m: pd.DataFrame, days: list[str], start: date, end: date) 
         d = daily(leg_pnl(s, m), days)
         dc = daily(leg_pnl(s, m, config.CAPS[0]), days)
         seeds = f"{config.ROBUST_SEEDS[0]}–{config.ROBUST_SEEDS[-1]}"
-        rows[f"seeds_{k}"] = {"label": f"{k}, seeds {seeds}", "net_eur": round(float(d.sum()), 0),
+        rows[f"seeds_{k}"] = {"label": f"{k}, Seeds {seeds}", "net_eur": round(float(d.sum()), 0),
                               "sharpe_daily_ann": _sharpe(d), "t_daily_hac": _t(d), "capped_t": _t(dc)}
     return rows
-
-
-def _numbers(d, path=""):
-    if isinstance(d, dict):
-        for k, v in d.items():
-            if k not in ("generated_at", "provenance"):
-                yield from _numbers(v, f"{path}.{k}")
-    elif isinstance(d, list):
-        for i, v in enumerate(d):
-            yield from _numbers(v, f"{path}[{i}]")
-    else:
-        yield path, d
-
-
-def verify() -> list[str]:
-    """Rerun the frozen backtest (without the sensitivity runs) and list every value that
-    differs from reports/backtest.json."""
-    import tempfile
-    published = json.loads((Path(config.REPORTS_DIR) / "backtest.json").read_text())
-    published.pop("robustness", None)
-    keep, keep_engine = config.REPORTS_DIR, dconf.REPORTS_DIR
-    with tempfile.TemporaryDirectory() as tmp:
-        config.REPORTS_DIR = dconf.REPORTS_DIR = tmp
-        try:
-            fresh = run()
-        finally:
-            config.REPORTS_DIR, dconf.REPORTS_DIR = keep, keep_engine
-    a, b = dict(_numbers(published)), dict(_numbers(json.loads(json.dumps(fresh, default=str))))
-    return [f"{k}: published {a.get(k)!r}, rerun {b.get(k)!r}" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
-
