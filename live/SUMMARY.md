@@ -8,7 +8,7 @@
 | Spread capped ±200 €/MWh | +31,708 | +12,590 | | |
 | Days in profit | 14 of 53 | 17 of 53 | | |
 
-Stop line after 53 days (5 % quantile of the backtest over periods of the same length): -16,822 €, not reached.
+Stop line after 53 days (5 % quantile of the backtest over periods of the same length): -16,703 €, not reached.
 Pre-registered evaluation after 120 counted days: 53 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |

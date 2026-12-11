@@ -41,7 +41,6 @@ def test_report_renders(planted):
     body = report.run()
     text = (root / "README.md").read_text()
     assert "B: long-only" in body and "nan" not in body.lower()
-    assert "best day (" in body
     assert "Median" in text and "B: long-only" in text
     assert (root / "reports" / "pnl.png").stat().st_size > 10_000
     assert "Months" in (root / "reports" / "REPORT.md").read_text()

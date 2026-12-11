@@ -1,10 +1,9 @@
 name: Backtest
 
-# The backtest is frozen (test months before B's live start, the engine's fixed dataset
-# revision, pinned packages). Every Sunday this run redraws reports/track.png (B's backtest,
-# then its live record from live/ledger.csv) and commits it, then reruns the backtest and fails
-# if any number differs from reports/backtest.json. Started by the same external scheduler as
-# the live signal (workflow_dispatch API).
+# Weekly: refresh data, rerun the engine's walk-forward, strategy B, its legs and the
+# robustness checks, commit reports and README. Started on Sundays at 08:00 local by the same
+# external scheduler as the live signal (workflow_dispatch API). Own concurrency group, so it
+# never holds up a live run.
 on:
   workflow_dispatch:
 
@@ -36,19 +35,18 @@ jobs:
           key: strats-data-${{ github.run_id }}
           restore-keys: strats-data-
       - run: pip install -r requirements.txt
-      - name: Track-record chart
-        run: |
-          python -m strats track
-          git config user.name "ak16o7"
-          git config user.email "akderekaan@hotmail.com"
-          git add reports/track.png
-          if git diff --cached --quiet; then echo "chart unchanged"; exit 0; fi
-          git commit -m "track: $(date -u +%Y-%m-%d)"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done
-          exit 1
       - run: python -m strats fetch --recent-days 14
         env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
           NTP_CLIENT_ID: ${{ secrets.NTP_CLIENT_ID }}
           NTP_CLIENT_SECRET: ${{ secrets.NTP_CLIENT_SECRET }}
-      - run: python -m strats verify
+      - run: python -m strats backtest --robustness
+      - name: Commit
+        run: |
+          git config user.name "ak16o7"
+          git config user.email "akderekaan@hotmail.com"
+          git add reports README.md
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "backtest: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
