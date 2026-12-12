@@ -194,7 +194,7 @@ def _rob_label(key: str, v: dict) -> str:
     if key.startswith("threshold_"):
         return f"fixed threshold {key.split('_', 1)[1]} €/MWh"
     if key.startswith("seeds_"):
-        return f"{key.split('_', 1)[1]}, seeds {config.ROBUST_SEEDS[0]}–{config.ROBUST_SEEDS[-1]}"
+        return f"{key.split('_', 1)[1]}, retrained with different random seeds"
     return v.get("label", key)
 
 

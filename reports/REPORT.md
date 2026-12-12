@@ -39,8 +39,8 @@ Backtest 2026-01-01 to 2026-10-18 (291 days), up to the day before B's first liv
 | fixed threshold 2 €/MWh | +137,336 | 2.00 | 1.66 | 1.89 |
 | fixed threshold 5 €/MWh | +123,005 | 2.07 | 1.76 | 2.03 |
 | fixed threshold 10 €/MWh | +107,319 | 2.35 | 2.04 | 2.53 |
-| B, seeds 5–9 | +126,529 | 1.89 | 1.59 | 2.00 |
-| A, seeds 5–9 | +105,627 | 1.35 | 1.21 | 3.00 |
+| B, retrained with different random seeds | +126,529 | 1.89 | 1.59 | 2.00 |
+| A, retrained with different random seeds | +105,627 | 1.35 | 1.21 | 3.00 |
 
 <sub>Engine fc7bd62, dataset revision 26ab842, code 90ecff5. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
 

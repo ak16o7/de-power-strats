@@ -219,6 +219,7 @@ def robustness_checks(m: pd.DataFrame, days: list[str], start: date, end: date) 
         d = daily(leg_pnl(s, m), days)
         dc = daily(leg_pnl(s, m, config.CAPS[0]), days)
         seeds = f"{config.ROBUST_SEEDS[0]}–{config.ROBUST_SEEDS[-1]}"
-        rows[f"seeds_{k}"] = {"label": f"{k}, seeds {seeds}", "net_eur": round(float(d.sum()), 0),
-                              "sharpe_daily_ann": _sharpe(d), "t_daily_hac": _t(d), "capped_t": _t(dc)}
+        rows[f"seeds_{k}"] = {"label": f"{k}, retrained with different random seeds ({seeds})",
+                              "net_eur": round(float(d.sum()), 0), "sharpe_daily_ann": _sharpe(d),
+                              "t_daily_hac": _t(d), "capped_t": _t(dc)}
     return rows
