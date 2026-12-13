@@ -1,19 +1,18 @@
 # Live track record: B (long-only)
 
-54 days settled (2026-10-19 to 2026-12-11). B without its best day (2026-12-07, +207,152 €): +14,282 €.
+55 days settled (2026-10-19 to 2026-12-12). B without its best day (2026-12-07, +207,152 €): +12,852 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+221,433** (+74.43 €/MWh) | +210,475 | -10,958 | +231,418 |
-| Spread capped ±200 €/MWh | +31,335 | +15,082 | | |
-| Days in profit | 14 of 54 | 18 of 54 | | |
+| Net € | **+220,004** (+73.21 €/MWh) | +211,620 | -8,384 | +224,151 |
+| Spread capped ±200 €/MWh | +29,905 | +16,226 | | |
+| Days in profit | 14 of 55 | 19 of 55 | | |
 
-Stop line after 54 days (5 % quantile of the backtest over periods of the same length): -16,891 €, not reached.
-Pre-registered evaluation after 120 counted days: 54 of 120.
+Stop line after 55 days (5 % quantile of the backtest over periods of the same length): -16,981 €, not reached.
+Pre-registered evaluation after 120 counted days: 55 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-11-28 | 2026-11-27 09:54 | 0 | +0 | -1,004 | +7,922 | +12,441 |
 | 2026-11-29 | 2026-11-28 09:54 | 0 | +0 | +0 | +2,305 | +12,441 |
 | 2026-11-30 | 2026-11-29 09:54 | 0 | +0 | +0 | +4,993 | +12,441 |
 | 2026-12-01 | 2026-11-30 09:54 | 1 | +118 | -4,804 | +6,650 | +12,560 |
@@ -27,5 +26,6 @@ Pre-registered evaluation after 120 counted days: 54 of 120.
 | 2026-12-09 | 2026-12-08 10:24 | 2 | +58 | -8,261 | +12,228 | +221,927 |
 | 2026-12-10 | 2026-12-09 10:24 | 7 | -120 | +2,601 | -4,232 | +221,806 |
 | 2026-12-11 | 2026-12-10 10:24 | 4 | -373 | +2,492 | -5,892 | +221,433 |
+| 2026-12-12 | 2026-12-11 10:24 | 12 | -1,430 | +1,145 | -7,267 | +220,004 |
 
-Waiting for ID-AEP: 2026-12-12, 2026-12-13
+Waiting for ID-AEP: 2026-12-13
