@@ -42,7 +42,7 @@ Backtest 2026-01-01 to 2026-10-18 (291 days), up to the day before B's first liv
 | B, retrained with different random seeds | +126,529 | 1.89 | 1.59 | 2.00 |
 | A, retrained with different random seeds | +105,627 | 1.35 | 1.21 | 3.00 |
 
-<sub>Engine fc7bd62, dataset revision 26ab842, code 90ecff5. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
+<sub>Engine fc7bd62, dataset revision 26ab842, code 42a4420. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
 
 ## Months
 
@@ -61,45 +61,45 @@ Backtest 2026-01-01 to 2026-10-18 (291 days), up to the day before B's first liv
 
 ## The spread
 
-All 41,764 quarter hours from 2025-10-01 to 2026-12-10:
+All 41,956 quarter hours from 2025-10-01 to 2026-12-12:
 
 | ID-AEP − DA | €/MWh |
 |---|---:|
-| Mean | +5.57 |
-| **Median** | **-0.93** |
-| Mean without the outer 5 % on each side | +0.24 |
-| Mean of quarter hours with \|spread\| ≤ 100 €/MWh | -0.78 |
+| Mean | +5.45 |
+| **Median** | **-1.00** |
+| Mean without the outer 5 % on each side | +0.14 |
+| Mean of quarter hours with \|spread\| ≤ 100 €/MWh | -0.87 |
 | Share of quarter hours with ID-AEP > DA | 48 % |
-| Share of the top 1 % in the sum of all spreads | **114 %** |
+| Share of the top 1 % in the sum of all spreads | **116 %** |
 
 Spikes above +200 €/MWh: 368 quarter hours on 110 days; below −200 €/MWh: 112. They cluster in the ramp hours (chart below).
 
 | Hour | Mean | Median | Spikes > +200 | Spikes < −200 |
 |---:|---:|---:|---:|---:|
 | 0 | +4.1 | +0.0 | 3 | 0 |
-| 1 | +4.9 | +1.3 | 3 | 0 |
+| 1 | +4.8 | +1.2 | 3 | 0 |
 | 2 | +3.4 | +0.3 | 3 | 0 |
-| 3 | +4.1 | +0.7 | 2 | 0 |
-| 4 | +2.6 | +0.4 | 0 | 0 |
-| 5 | +0.5 | -0.5 | 0 | 0 |
-| 6 | -1.0 | -2.5 | 2 | 0 |
+| 3 | +4.0 | +0.7 | 2 | 0 |
+| 4 | +2.4 | +0.3 | 0 | 0 |
+| 5 | +0.4 | -0.5 | 0 | 0 |
+| 6 | -0.9 | -2.5 | 2 | 0 |
 | 7 | +1.2 | -2.4 | 13 | 3 |
-| 8 | +6.1 | -3.4 | 22 | 5 |
-| 9 | +5.8 | +0.2 | 15 | 1 |
-| 10 | +11.6 | +2.1 | 28 | 4 |
-| 11 | +9.5 | +0.5 | 17 | 3 |
-| 12 | +7.8 | +0.7 | 18 | 3 |
-| 13 | +5.9 | +0.6 | 12 | 5 |
-| 14 | +4.2 | +1.4 | 13 | 5 |
-| 15 | +15.5 | -0.4 | 12 | 8 |
-| 16 | +4.1 | -3.0 | 9 | 8 |
-| 17 | +4.4 | -5.9 | 25 | 11 |
-| 18 | +2.4 | -8.9 | 24 | 12 |
-| 19 | +4.1 | -9.7 | 45 | 26 |
-| 20 | +8.6 | -5.6 | 37 | 8 |
-| 21 | +10.9 | -3.0 | 41 | 7 |
-| 22 | +8.8 | -0.9 | 17 | 3 |
-| 23 | +4.2 | +0.2 | 7 | 0 |
+| 8 | +6.0 | -3.4 | 22 | 5 |
+| 9 | +5.7 | +0.2 | 15 | 1 |
+| 10 | +11.3 | +1.8 | 28 | 4 |
+| 11 | +9.3 | +0.4 | 17 | 3 |
+| 12 | +7.7 | +0.6 | 18 | 3 |
+| 13 | +5.8 | +0.7 | 12 | 5 |
+| 14 | +4.1 | +1.3 | 13 | 5 |
+| 15 | +15.3 | -0.4 | 12 | 8 |
+| 16 | +3.9 | -3.1 | 9 | 8 |
+| 17 | +4.2 | -5.9 | 25 | 11 |
+| 18 | +2.3 | -9.0 | 24 | 12 |
+| 19 | +4.0 | -9.8 | 45 | 26 |
+| 20 | +8.4 | -5.8 | 37 | 8 |
+| 21 | +10.7 | -3.1 | 41 | 7 |
+| 22 | +8.6 | -1.1 | 17 | 3 |
+| 23 | +4.0 | +0.2 | 7 | 0 |
 
 ## All figures per leg
 

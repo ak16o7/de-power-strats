@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-11T18:46:17.593152+00:00",
+ "generated_at": "2026-12-13T07:06:41.286056+00:00",
  "checked_from": "2026-12-09",
- "signals": 4,
+ "signals": 5,
  "identical": true,
  "rows": [
   {
@@ -30,6 +30,14 @@
   },
   {
    "delivery_day": "2026-12-12",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-13",
    "engine_source": "published",
    "engine_positions_differing": 0,
    "b_positions_differing": 0,
