@@ -168,20 +168,19 @@ values are in [`strats/config.py`](strats/config.py).
   its last implementation fix.
 
 <!-- LIVE:START -->
-55 days settled (2026-10-19 to 2026-12-12). B without its best day (2026-12-07, +207,152 €): +12,852 €.
+56 days settled (2026-10-19 to 2026-12-13). B without its best day (2026-12-07, +207,152 €): +13,137 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+220,004** (+73.21 €/MWh) | +211,620 | -8,384 | +224,151 |
-| Spread capped ±200 €/MWh | +29,905 | +16,226 | | |
-| Days in profit | 14 of 55 | 19 of 55 | | |
+| Net € | **+220,288** (+71.70 €/MWh) | +213,637 | -6,651 | +222,857 |
+| Spread capped ±200 €/MWh | +30,190 | +18,244 | | |
+| Days in profit | 15 of 56 | 20 of 56 | | |
 
-Stop line after 55 days (5 % quantile of the backtest over periods of the same length): -16,981 €, not reached.
-Pre-registered evaluation after 120 counted days: 55 of 120.
+Stop line after 56 days (5 % quantile of the backtest over periods of the same length): -17,071 €, not reached.
+Pre-registered evaluation after 120 counted days: 56 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-11-29 | 2026-11-28 09:54 | 0 | +0 | +0 | +2,305 | +12,441 |
 | 2026-11-30 | 2026-11-29 09:54 | 0 | +0 | +0 | +4,993 | +12,441 |
 | 2026-12-01 | 2026-11-30 09:54 | 1 | +118 | -4,804 | +6,650 | +12,560 |
 | 2026-12-02 | 2026-12-01 09:54 | 24 | +2,232 | -249 | +7,158 | +14,792 |
@@ -195,8 +194,9 @@ Pre-registered evaluation after 120 counted days: 55 of 120.
 | 2026-12-10 | 2026-12-09 10:24 | 7 | -120 | +2,601 | -4,232 | +221,806 |
 | 2026-12-11 | 2026-12-10 10:24 | 4 | -373 | +2,492 | -5,892 | +221,433 |
 | 2026-12-12 | 2026-12-11 10:24 | 12 | -1,430 | +1,145 | -7,267 | +220,004 |
+| 2026-12-13 | 2026-12-12 10:24 | 27 | +285 | +2,017 | -1,294 | +220,288 |
 
-Waiting for ID-AEP: 2026-12-13, 2026-12-14
+Waiting for ID-AEP: 2026-12-14
 
 <!-- LIVE:END -->
 
