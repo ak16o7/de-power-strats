@@ -131,7 +131,10 @@ def signal(day: date | None = None, force: bool = False) -> dict:
         eng = engine_live.signal(day, force=force)
         a_csv, a_json = _paths(day, dconf.SIGNALS_DIR)
         if eng.get("status") not in ("written", "exists") or not a_json.exists():
-            return {"status": f"engine: {eng.get('status')}", "day": str(day)}
+            st = str(eng.get("status"))
+            if st.startswith("not traded: "):           # the engine's data check: keep the reason in the record
+                engine_live.record_blocked(day, st.removeprefix("not traded: "), t, live_dir=config.LIVE_DIR)
+            return {"status": f"engine: {st}", "day": str(day)}
         a = pd.read_csv(a_csv)
         ameta = json.loads(a_json.read_text())
         source = "own_run"
@@ -233,7 +236,7 @@ def settle() -> dict:
     live.mkdir(parents=True, exist_ok=True)
     ledger.to_csv(live / "ledger.csv", index=False)
     missing = engine_live.missing_days(signal_days, t)
-    body = live_markdown(ledger, pending, missing)
+    body = live_markdown(ledger, pending, missing, engine_live.blocked_reasons(config.LIVE_DIR))
     (live / "SUMMARY.md").write_text("# Live track record: B (long-only)\n\n" + body)
     update_section(Path(config.README), "LIVE", body)
     counted = ledger[~ledger["late"].astype(bool)] if not ledger.empty else ledger
@@ -246,7 +249,8 @@ def _days(n: int) -> str:
     return f"{n} day" if n == 1 else f"{n} days"
 
 
-def live_markdown(ledger: pd.DataFrame, pending: list[str], missing: list[str] = ()) -> str:
+def live_markdown(ledger: pd.DataFrame, pending: list[str], missing: list[str] = (),
+                  blocked: dict[str, str] | None = None) -> str:
     f = _fmt
     counted = ledger[~ledger["late"].astype(bool)] if not ledger.empty else ledger
     late = ledger[ledger["late"].astype(bool)] if not ledger.empty else ledger
@@ -258,7 +262,7 @@ def live_markdown(ledger: pd.DataFrame, pending: list[str], missing: list[str] =
         notes.append("Engine signal computed here because de-power-spread had not published one by 11:35 "
                      f"(A can differ from the engine's record): {', '.join(own['day'])}")
     if missing:
-        notes.append(f"No signal (no run started in time, or the data guard blocked; reason in the Actions log): {', '.join(missing)}")
+        notes.append(engine_live.no_signal_note(list(missing), blocked or {}))
     if pending:
         notes.append(f"Waiting for ID-AEP: {', '.join(pending)}")
     tail = "".join(f"\n\n{n}" for n in notes)

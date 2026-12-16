@@ -184,3 +184,17 @@ def test_parity_recomputes_b(planted, monkeypatch):
     sig.to_csv(csv, index=False)
     res = parity.run()
     assert not res["identical"] and res["rows"][0]["b_positions_differing"] == 1
+
+
+def test_a_blocked_day_is_recorded_with_its_reason(planted, monkeypatch):
+    """When the engine's data check blocks the day, B's record says why."""
+    from dps import live as engine_live
+    root, start, end = planted
+    monkeypatch.setattr(config, "ENGINE_FALLBACK_MIN_AFTER_ISSUE", -60)
+    monkeypatch.setattr(engine_live, "data_problem", lambda t: "no known spread history (ID-AEP of D-3 missing)")
+    day = end - timedelta(days=9)
+    monkeypatch.setenv("DPS_NOW", (issue_time(day) + pd.Timedelta(minutes=15)).isoformat())
+    out = live.signal(day)
+    d3 = str(day - timedelta(days=3))
+    assert out["status"] == f"engine: not traded: no known spread history (ID-AEP of {d3} missing)"
+    assert engine_live.blocked_reasons(config.LIVE_DIR) == {str(day): f"no known spread history (ID-AEP of {d3} missing)"}
