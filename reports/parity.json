@@ -1,43 +1,59 @@
 {
- "generated_at": "2026-12-13T07:06:41.286056+00:00",
- "checked_from": "2026-12-09",
- "signals": 5,
+ "generated_at": "2026-12-20T07:10:00.259713+00:00",
+ "checked_from": "2026-12-13",
+ "signals": 7,
  "identical": true,
  "rows": [
   {
-   "delivery_day": "2026-12-09",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-10",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-11",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-12",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
    "delivery_day": "2026-12-13",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-14",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-15",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-16",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-18",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-19",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-20",
    "engine_source": "published",
    "engine_positions_differing": 0,
    "b_positions_differing": 0,

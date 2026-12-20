@@ -17,18 +17,18 @@ The spread ID-AEP − DA is slightly negative in the typical quarter hour and po
 average. The average comes from a very small share of quarter hours:
 
 <!-- ANATOMY:START -->
-All 41,956 quarter hours from 2025-10-01 to 2026-12-12:
+All 42,628 quarter hours from 2025-10-01 to 2026-12-19:
 
 | ID-AEP − DA | €/MWh |
 |---|---:|
-| Mean | +5.45 |
-| **Median** | **-1.00** |
-| Mean without the outer 5 % on each side | +0.14 |
-| Mean of quarter hours with \|spread\| ≤ 100 €/MWh | -0.87 |
+| Mean | +5.16 |
+| **Median** | **-1.12** |
+| Mean without the outer 5 % on each side | -0.09 |
+| Mean of quarter hours with \|spread\| ≤ 100 €/MWh | -1.07 |
 | Share of quarter hours with ID-AEP > DA | 48 % |
-| Share of the top 1 % in the sum of all spreads | **116 %** |
+| Share of the top 1 % in the sum of all spreads | **121 %** |
 
-Spikes above +200 €/MWh: 368 quarter hours on 110 days; below −200 €/MWh: 112. They cluster in the ramp hours (chart below).
+Spikes above +200 €/MWh: 369 quarter hours on 111 days; below −200 €/MWh: 112. They cluster in the ramp hours (chart below).
 
 <!-- ANATOMY:END -->
 
@@ -104,7 +104,7 @@ Dashed line: B's first live signal (2026-10-19). Up to it the lines are the back
 | B, retrained with different random seeds | +126,529 | 1.89 | 1.59 | 2.00 |
 | A, retrained with different random seeds | +105,627 | 1.35 | 1.21 | 3.00 |
 
-<sub>Engine fc7bd62, dataset revision 26ab842, code 42a4420. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
+<sub>Engine 4633ec8, dataset revision 26ab842, code 80342d6. Every number in [reports/REPORT.md](reports/REPORT.md) and `reports/backtest.json`.</sub>
 
 <!-- RESULTS:END -->
 
