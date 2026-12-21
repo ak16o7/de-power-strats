@@ -168,20 +168,19 @@ values are in [`strats/config.py`](strats/config.py).
   its last implementation fix.
 
 <!-- LIVE:START -->
-61 days settled (2026-10-19 to 2026-12-19). B without its best day (2026-12-07, +207,152 €): +9,249 €.
+62 days settled (2026-10-19 to 2026-12-20). B without its best day (2026-12-07, +207,152 €): +8,430 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+216,401** (+63.00 €/MWh) | +211,199 | -5,202 | +207,413 |
-| Spread capped ±200 €/MWh | +26,302 | +15,805 | | |
-| Days in profit | 17 of 61 | 21 of 61 | | |
+| Net € | **+215,582** (+62.08 €/MWh) | +211,068 | -4,513 | +203,549 |
+| Spread capped ±200 €/MWh | +25,483 | +15,675 | | |
+| Days in profit | 17 of 62 | 21 of 62 | | |
 
-Stop line after 61 days (5 % quantile of the backtest over periods of the same length): -17,415 €, not reached.
-Pre-registered evaluation after 120 counted days: 61 of 120.
+Stop line after 62 days (5 % quantile of the backtest over periods of the same length): -17,515 €, not reached.
+Pre-registered evaluation after 120 counted days: 62 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-12-05 | 2026-12-04 09:54 | 31 | +850 | -11,859 | +16,306 | +12,152 |
 | 2026-12-06 | 2026-12-05 09:54 | 35 | +2,564 | +225 | +7,976 | +14,715 |
 | 2026-12-07 | 2026-12-06 09:55 | 95 | +207,152 | +207,152 | +207,770 | +221,867 |
 | 2026-12-08 | 2026-12-07 09:54 | 1 | +2 | -7,517 | +7,922 | +221,869 |
@@ -195,10 +194,11 @@ Pre-registered evaluation after 120 counted days: 61 of 120.
 | 2026-12-16 | 2026-12-15 10:24 | 15 | -1,225 | +1,402 | -9,435 | +215,873 |
 | 2026-12-18 | 2026-12-17 10:24 | 37 | +431 | -1,299 | +4,599 | +216,304 |
 | 2026-12-19 | 2026-12-18 10:24 | 14 | +97 | -197 | -473 | +216,401 |
+| 2026-12-20 | 2026-12-19 10:24 | 15 | -819 | -130 | -3,864 | +215,582 |
 
 No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing).
 
-Waiting for ID-AEP: 2026-12-20, 2026-12-21
+Waiting for ID-AEP: 2026-12-21, 2026-12-22
 
 <!-- LIVE:END -->
 
