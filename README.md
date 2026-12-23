@@ -168,20 +168,19 @@ values are in [`strats/config.py`](strats/config.py).
   its last implementation fix.
 
 <!-- LIVE:START -->
-63 days settled (2026-10-19 to 2026-12-21). B without its best day (2026-12-07, +207,152 €): +7,923 €.
+64 days settled (2026-10-19 to 2026-12-22). B without its best day (2026-12-07, +207,152 €): +8,506 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+215,075** (+61.36 €/MWh) | +211,793 | -3,282 | +199,402 |
-| Spread capped ±200 €/MWh | +24,977 | +16,400 | | |
-| Days in profit | 17 of 63 | 22 of 63 | | |
+| Net € | **+215,657** (+61.09 €/MWh) | +213,139 | -2,518 | +199,106 |
+| Spread capped ±200 €/MWh | +25,559 | +17,745 | | |
+| Days in profit | 18 of 64 | 23 of 64 | | |
 
-Stop line after 63 days (5 % quantile of the backtest over periods of the same length): -17,615 €, not reached.
-Pre-registered evaluation after 120 counted days: 63 of 120.
+Stop line after 64 days (5 % quantile of the backtest over periods of the same length): -17,715 €, not reached.
+Pre-registered evaluation after 120 counted days: 64 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-12-07 | 2026-12-06 09:55 | 95 | +207,152 | +207,152 | +207,770 | +221,867 |
 | 2026-12-08 | 2026-12-07 09:54 | 1 | +2 | -7,517 | +7,922 | +221,869 |
 | 2026-12-09 | 2026-12-08 10:24 | 2 | +58 | -8,261 | +12,228 | +221,927 |
 | 2026-12-10 | 2026-12-09 10:24 | 7 | -120 | +2,601 | -4,232 | +221,806 |
@@ -195,10 +194,11 @@ Pre-registered evaluation after 120 counted days: 63 of 120.
 | 2026-12-19 | 2026-12-18 10:24 | 14 | +97 | -197 | -473 | +216,401 |
 | 2026-12-20 | 2026-12-19 10:24 | 15 | -819 | -130 | -3,864 | +215,582 |
 | 2026-12-21 | 2026-12-20 10:24 | 13 | -507 | +725 | -4,147 | +215,075 |
+| 2026-12-22 | 2026-12-21 10:39 | 10 | +582 | +1,346 | -296 | +215,657 |
 
 No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing).
 
-Waiting for ID-AEP: 2026-12-22, 2026-12-23
+Waiting for ID-AEP: 2026-12-23
 
 <!-- LIVE:END -->
 
