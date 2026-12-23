@@ -30,4 +30,4 @@ Pre-registered evaluation after 120 counted days: 64 of 120.
 
 No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing).
 
-Waiting for ID-AEP: 2026-12-23
+Waiting for ID-AEP: 2026-12-23, 2026-12-24
