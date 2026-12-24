@@ -1,19 +1,18 @@
 # Live track record: B (long-only)
 
-64 days settled (2026-10-19 to 2026-12-22). B without its best day (2026-12-07, +207,152 €): +8,506 €.
+65 days settled (2026-10-19 to 2026-12-23). B without its best day (2026-12-07, +207,152 €): +8,624 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+215,657** (+61.09 €/MWh) | +213,139 | -2,518 | +199,106 |
-| Spread capped ±200 €/MWh | +25,559 | +17,745 | | |
-| Days in profit | 18 of 64 | 23 of 64 | | |
+| Net € | **+215,775** (+60.23 €/MWh) | +210,873 | -4,902 | +199,365 |
+| Spread capped ±200 €/MWh | +25,677 | +15,781 | | |
+| Days in profit | 19 of 65 | 23 of 65 | | |
 
-Stop line after 64 days (5 % quantile of the backtest over periods of the same length): -17,715 €, not reached.
-Pre-registered evaluation after 120 counted days: 64 of 120.
+Stop line after 65 days (5 % quantile of the backtest over periods of the same length): -17,815 €, not reached.
+Pre-registered evaluation after 120 counted days: 65 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-12-08 | 2026-12-07 09:54 | 1 | +2 | -7,517 | +7,922 | +221,869 |
 | 2026-12-09 | 2026-12-08 10:24 | 2 | +58 | -8,261 | +12,228 | +221,927 |
 | 2026-12-10 | 2026-12-09 10:24 | 7 | -120 | +2,601 | -4,232 | +221,806 |
 | 2026-12-11 | 2026-12-10 10:24 | 4 | -373 | +2,492 | -5,892 | +221,433 |
@@ -27,7 +26,8 @@ Pre-registered evaluation after 120 counted days: 64 of 120.
 | 2026-12-20 | 2026-12-19 10:24 | 15 | -819 | -130 | -3,864 | +215,582 |
 | 2026-12-21 | 2026-12-20 10:24 | 13 | -507 | +725 | -4,147 | +215,075 |
 | 2026-12-22 | 2026-12-21 10:39 | 10 | +582 | +1,346 | -296 | +215,657 |
+| 2026-12-23 | 2026-12-22 10:24 | 21 | +118 | -2,266 | +260 | +215,775 |
 
 No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing).
 
-Waiting for ID-AEP: 2026-12-23, 2026-12-24
+Waiting for ID-AEP: 2026-12-24, 2026-12-25
