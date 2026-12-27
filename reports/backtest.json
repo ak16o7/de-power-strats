@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T07:05:35.625968+00:00",
+ "generated_at": "2026-12-27T07:05:17.429807+00:00",
  "test_period": {
   "from": "2026-01-01",
   "to": "2026-10-18",
@@ -304,38 +304,38 @@
  },
  "anatomy": {
   "from": "2025-10-01",
-  "to": "2026-12-19",
-  "quarter_hours": 42628,
-  "mean": 5.16,
-  "median": -1.12,
-  "trimmed_mean_5": -0.09,
-  "body_mean_abs_le_100": -1.07,
-  "share_positive": 0.478,
-  "top1pct_share_of_sum": 1.21,
-  "spikes_up": 369,
+  "to": "2026-12-26",
+  "quarter_hours": 43300,
+  "mean": 4.95,
+  "median": -1.25,
+  "trimmed_mean_5": -0.26,
+  "body_mean_abs_le_100": -1.22,
+  "share_positive": 0.476,
+  "top1pct_share_of_sum": 1.25,
+  "spikes_up": 370,
   "spikes_down": 112,
-  "spike_days": 111,
+  "spike_days": 112,
   "by_hour": {
    "0": {
-    "mean": 3.9,
-    "median": -0.1,
+    "mean": 3.7,
+    "median": -0.2,
     "up": 3.0,
     "down": 0.0
    },
    "1": {
-    "mean": 4.7,
-    "median": 1.1,
+    "mean": 4.5,
+    "median": 0.9,
     "up": 3.0,
     "down": 0.0
    },
    "2": {
-    "mean": 3.1,
-    "median": 0.2,
+    "mean": 2.9,
+    "median": 0.1,
     "up": 3.0,
     "down": 0.0
    },
    "3": {
-    "mean": 3.6,
+    "mean": 3.4,
     "median": 0.5,
     "up": 2.0,
     "down": 0.0
@@ -348,114 +348,114 @@
    },
    "5": {
     "mean": 0.3,
-    "median": -0.6,
+    "median": -0.7,
     "up": 0.0,
     "down": 0.0
    },
    "6": {
-    "mean": -1.1,
+    "mean": -1.2,
     "median": -2.5,
     "up": 2.0,
     "down": 0.0
    },
    "7": {
-    "mean": 0.7,
-    "median": -2.8,
+    "mean": 0.5,
+    "median": -3.0,
     "up": 13.0,
     "down": 3.0
    },
    "8": {
-    "mean": 5.5,
-    "median": -3.8,
+    "mean": 5.2,
+    "median": -4.0,
     "up": 22.0,
     "down": 5.0
    },
    "9": {
-    "mean": 5.3,
-    "median": 0.1,
+    "mean": 5.2,
+    "median": 0.0,
     "up": 15.0,
     "down": 1.0
    },
    "10": {
-    "mean": 10.9,
-    "median": 1.8,
+    "mean": 10.6,
+    "median": 1.6,
     "up": 28.0,
     "down": 4.0
    },
    "11": {
-    "mean": 8.8,
-    "median": 0.3,
+    "mean": 8.4,
+    "median": 0.2,
     "up": 17.0,
     "down": 3.0
    },
    "12": {
-    "mean": 7.3,
+    "mean": 7.1,
     "median": 0.5,
     "up": 18.0,
     "down": 3.0
    },
    "13": {
-    "mean": 5.7,
+    "mean": 5.4,
     "median": 0.6,
     "up": 12.0,
     "down": 5.0
    },
    "14": {
-    "mean": 3.9,
-    "median": 1.2,
+    "mean": 3.8,
+    "median": 1.0,
     "up": 13.0,
     "down": 5.0
    },
    "15": {
-    "mean": 14.9,
+    "mean": 14.7,
     "median": -0.5,
     "up": 12.0,
     "down": 8.0
    },
    "16": {
-    "mean": 3.6,
-    "median": -3.3,
+    "mean": 3.3,
+    "median": -3.6,
     "up": 9.0,
     "down": 8.0
    },
    "17": {
-    "mean": 3.9,
-    "median": -6.1,
-    "up": 25.0,
+    "mean": 4.0,
+    "median": -6.5,
+    "up": 26.0,
     "down": 11.0
    },
    "18": {
-    "mean": 2.0,
-    "median": -9.1,
+    "mean": 1.7,
+    "median": -9.4,
     "up": 24.0,
     "down": 12.0
    },
    "19": {
-    "mean": 3.7,
-    "median": -9.9,
+    "mean": 3.4,
+    "median": -10.3,
     "up": 45.0,
     "down": 26.0
    },
    "20": {
-    "mean": 8.5,
-    "median": -5.8,
+    "mean": 8.2,
+    "median": -5.9,
     "up": 38.0,
     "down": 8.0
    },
    "21": {
-    "mean": 10.4,
-    "median": -3.3,
+    "mean": 9.9,
+    "median": -3.5,
     "up": 41.0,
     "down": 7.0
    },
    "22": {
-    "mean": 8.2,
+    "mean": 8.0,
     "median": -1.4,
     "up": 17.0,
     "down": 3.0
    },
    "23": {
-    "mean": 3.8,
+    "mean": 3.6,
     "median": -0.1,
     "up": 7.0,
     "down": 0.0
@@ -500,7 +500,7 @@
   }
  },
  "provenance": {
-  "strats_commit": "80342d67b2b12163d1212b693bb3d20ecc0bafba",
+  "strats_commit": "b48e4422f4a6b5946075dc808b880db0238519f4",
   "engine_commit": "4633ec83f90bdf083907e78279351ea12dfbe1e0",
   "engine_provenance": {
    "code_commit": "4633ec83f90bdf083907e78279351ea12dfbe1e0",
@@ -510,19 +510,19 @@
    ],
    "store": {
     "da": {
-     "rows": 42820,
+     "rows": 43492,
      "first_ts": "2025-09-30 22:00:00+00:00",
-     "last_ts": "2026-12-20 22:45:00+00:00"
+     "last_ts": "2026-12-27 22:45:00+00:00"
     },
     "load": {
-     "rows": 42820,
+     "rows": 43492,
      "first_ts": "2025-09-30 22:00:00+00:00",
-     "last_ts": "2026-12-20 22:45:00+00:00"
+     "last_ts": "2026-12-27 22:45:00+00:00"
     },
     "id_aep": {
-     "rows": 42724,
+     "rows": 43396,
      "first_ts": "2025-09-30 22:00:00+00:00",
-     "last_ts": "2026-12-19 22:45:00+00:00"
+     "last_ts": "2026-12-26 22:45:00+00:00"
     }
    },
    "use_load_forecast": false
