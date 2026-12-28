@@ -30,4 +30,4 @@ Pre-registered evaluation after 120 counted days: 67 of 120.
 
 No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing). No signal on 2026-12-26: blocked by the data check at the decision time, no day-ahead prices of 2026-12-25. No signal on 2026-12-27: blocked by the data check at the decision time, no day-ahead prices of 2026-12-26.
 
-Waiting for ID-AEP: 2026-12-28
+Waiting for ID-AEP: 2026-12-28, 2026-12-29
