@@ -168,20 +168,19 @@ values are in [`strats/config.py`](strats/config.py).
   its last implementation fix.
 
 <!-- LIVE:START -->
-68 days settled (2026-10-19 to 2026-12-28). B without its best day (2026-12-07, +207,152 €): +2,160 €.
+69 days settled (2026-10-19 to 2026-12-29). B without its best day (2026-12-07, +207,152 €): +315 €.
 
 | | B: long-only | A: engine (reference) | A's shorts | Always long |
 |---|---:|---:|---:|---:|
-| Net € | **+209,312** (+53.12 €/MWh) | +208,054 | -1,258 | +185,750 |
-| Spread capped ±200 €/MWh | +19,214 | +12,963 | | |
-| Days in profit | 19 of 68 | 23 of 68 | | |
+| Net € | **+207,466** (+50.66 €/MWh) | +204,966 | -2,500 | +185,530 |
+| Spread capped ±200 €/MWh | +17,368 | +9,875 | | |
+| Days in profit | 19 of 69 | 23 of 69 | | |
 
-Stop line after 68 days (5 % quantile of the backtest over periods of the same length): -17,995 €, not reached.
-Pre-registered evaluation after 120 counted days: 68 of 120.
+Stop line after 69 days (5 % quantile of the backtest over periods of the same length): -18,075 €, not reached.
+Pre-registered evaluation after 120 counted days: 69 of 120.
 
 | Delivery day | Signal ready (UTC) | Long quarter hours | B € | A € | Always long € | B cumulative € |
 |---|---|---:|---:|---:|---:|---:|
-| 2026-12-12 | 2026-12-11 10:24 | 12 | -1,430 | +1,145 | -7,267 | +220,004 |
 | 2026-12-13 | 2026-12-12 10:24 | 27 | +285 | +2,017 | -1,294 | +220,288 |
 | 2026-12-14 | 2026-12-13 10:24 | 38 | -1,363 | -1,323 | -5,276 | +218,925 |
 | 2026-12-15 | 2026-12-14 10:24 | 41 | -1,827 | -1,021 | -4,858 | +217,098 |
@@ -195,10 +194,9 @@ Pre-registered evaluation after 120 counted days: 68 of 120.
 | 2026-12-24 | 2026-12-23 10:39 | 32 | -1,005 | -358 | -2,724 | +214,770 |
 | 2026-12-25 | 2026-12-24 10:23 | 37 | -2,388 | -1,395 | -5,431 | +212,382 |
 | 2026-12-28 | 2026-12-27 10:33 | 74 | -3,070 | -1,065 | -5,461 | +209,312 |
+| 2026-12-29 | 2026-12-28 10:24 | 62 | -1,846 | -3,088 | -220 | +207,466 |
 
-No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing). No signal on 2026-12-26: blocked by the data check at the decision time, no day-ahead prices of 2026-12-25. No signal on 2026-12-27: blocked by the data check at the decision time, no day-ahead prices of 2026-12-26.
-
-Waiting for ID-AEP: 2026-12-29
+No signal on 2026-12-30: no run completed in the signal window. No signal on 2026-12-17: blocked by the data check at the decision time, no known spread history (ID-AEP of 2026-12-14 missing). No signal on 2026-12-26: blocked by the data check at the decision time, no day-ahead prices of 2026-12-25. No signal on 2026-12-27: blocked by the data check at the decision time, no day-ahead prices of 2026-12-26.
 
 <!-- LIVE:END -->
 
