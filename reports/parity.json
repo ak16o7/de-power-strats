@@ -1,49 +1,9 @@
 {
- "generated_at": "2026-12-27T07:08:46.937693+00:00",
- "checked_from": "2026-12-20",
- "signals": 6,
- "identical": true,
+ "generated_at": "2027-01-01T07:11:47.087165+00:00",
+ "checked_from": "2026-12-25",
+ "signals": 4,
+ "identical": false,
  "rows": [
-  {
-   "delivery_day": "2026-12-20",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-21",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-22",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-23",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
-  {
-   "delivery_day": "2026-12-24",
-   "engine_source": "published",
-   "engine_positions_differing": 0,
-   "b_positions_differing": 0,
-   "threshold_live": 5.0,
-   "threshold_backtest": 5.0
-  },
   {
    "delivery_day": "2026-12-25",
    "engine_source": "published",
@@ -51,6 +11,30 @@
    "b_positions_differing": 0,
    "threshold_live": 5.0,
    "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-28",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2026-12-29",
+   "engine_source": "published",
+   "engine_positions_differing": 0,
+   "b_positions_differing": 0,
+   "threshold_live": 5.0,
+   "threshold_backtest": 5.0
+  },
+  {
+   "delivery_day": "2027-01-01",
+   "engine_source": "published",
+   "engine_positions_differing": 6,
+   "b_positions_differing": 0,
+   "threshold_live": 15.0,
+   "threshold_backtest": 15.0
   }
  ]
 }
